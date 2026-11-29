@@ -29,6 +29,8 @@ SELECT DISTINCT ?ulice ?uliceLabel ?uredniNazev ?po ?poLabel ?poTyp ?pohlavi ?pr
        ?narozeni ?umrti ?obcanstviLabel
 WHERE {
   VALUES ?typ { wd:Q79007 wd:Q174782 }
+  # Dva duplicitní body v Řepích. Ulice s kódy RÚIAN jsou Q125531445 a Q125531447.
+  FILTER(?ulice NOT IN (wd:Q121539456, wd:Q121539462))
   ?ulice wdt:P31 ?typ ;
          wdt:P131* wd:Q1085 .
   OPTIONAL { ?ulice wdt:P1448 ?uredniNazev . FILTER(LANG(?uredniNazev) = "cs") }

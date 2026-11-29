@@ -1,7 +1,7 @@
 # Pražské ulice v číslech
 
 Statistiky o názvech pražských ulic a náměstí, vyhledávání jejich původu
-a kvíz. Web pracuje se staženým souborem 8 066 záznamů z Wikidat.
+a kvíz. Web pracuje se staženým souborem 8 064 záznamů z Wikidat.
 
 ## Spuštění webu
 
@@ -46,5 +46,6 @@ python pipeline/03_sestav_data.py
 Stažené položky zachycují stav Wikidat v době sběru. Mohou obsahovat
 duplicitní a historické názvy i další prostranství. Původ názvu je u řady
 ulic odhadem modelu. Ručně opravené záznamy mají v `klasifikace.json`
-pole `zdroj: revize` a odkaz. Pro dohledání jednotlivých názvů a jejich
+pole `zdroj: revize` a odkaz. Stejnojmenné ulice může ruční revize rozlišit
+podle identifikátoru Wikidat. Pro dohledání jednotlivých názvů a jejich
 historie slouží [Pražský uličník](https://prazskyulicnik.cz/).

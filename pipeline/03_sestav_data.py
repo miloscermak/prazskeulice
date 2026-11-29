@@ -9,7 +9,7 @@ import re
 from collections import Counter
 from unicodedata import normalize
 
-from common import DATA_DIR, read_json, write_text
+from common import DATA_DIR, read_json, street_value, write_text
 
 WEB_FILE = DATA_DIR.parent.parent / "web" / "data.js"
 PREDLOZKY = set(
@@ -58,13 +58,13 @@ def main() -> None:
         nazev = normalize("NFC", u["nazev"].strip())
         if not nazev:
             raise SystemExit(f"Záznam {u['qid']} nemá název. Webová data se nepřepsala.")
-        k = klasifikace.get(u["nazev"], {"kategorie": "nezarazeno", "vysvetleni": ""})
+        k = street_value(klasifikace, u, {"kategorie": "nezarazeno", "vysvetleni": ""})
         kategorie[k["kategorie"]] += 1
         zaznamy.append(
             {"n": nazev, "k": k["kategorie"], "v": k.get("vysvetleni", "")}
         )
         if k["kategorie"] == "osoba":
-            p = u.get("pohlavi") or pohlavi_dopl.get(u["nazev"])
+            p = u.get("pohlavi") or street_value(pohlavi_dopl, u)
             if p in ("muž", "žena"):
                 pohlavi[p] += 1
             else:

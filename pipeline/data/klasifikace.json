@@ -31312,12 +31312,6 @@
   "vysvetleni": "Podle osoby Vojana",
   "zdroj": "llm"
  },
- "Voříškova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Jan Hugo Voříšek, hudební skladatel",
-  "zdroj": "revize",
-  "odkaz": "https://dspace.cuni.cz/handle/20.500.11956/51596"
- },
  "Vostrého": {
   "kategorie": "osoba",
   "vysvetleni": "Podle osoby Vostrého",
@@ -39814,16 +39808,6 @@
   "vysvetleni": "podle obce Cazov",
   "zdroj": "llm"
  },
- "U lesoparku": {
-  "kategorie": "mistni_nazev",
-  "vysvetleni": "poloha u lesoparku",
-  "zdroj": "llm"
- },
- "U kalvárie": {
-  "kategorie": "mistni_nazev",
-  "vysvetleni": "poloha u kalvárie",
-  "zdroj": "llm"
- },
  "Náměstí Radost": {
   "kategorie": "vlastnost",
   "vysvetleni": "podle vlastnosti radost",
@@ -40306,5 +40290,17 @@
   "vysvetleni": "podle místního názvu Šťáhlavka",
   "zdroj": "revize",
   "odkaz": "https://www.wikidata.org/wiki/Q43389479"
+ },
+ "Q45418547": {
+  "kategorie": "osoba",
+  "vysvetleni": "Břevnov, po skladateli Janu Hugu Voříškovi",
+  "zdroj": "revize",
+  "odkaz": "https://dspace.cuni.cz/handle/20.500.11956/51596"
+ },
+ "Q107295398": {
+  "kategorie": "nezarazeno",
+  "vysvetleni": "Praha-Lipence, původ názvu zatím neověřený",
+  "zdroj": "revize",
+  "odkaz": "https://www.praha-lipence.cz/modules/file_storage/download.php?file=3408c794%7C1226"
  }
 }

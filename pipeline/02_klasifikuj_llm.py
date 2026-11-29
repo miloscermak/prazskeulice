@@ -19,7 +19,7 @@ import sys
 import time
 import requests
 
-from common import DATA_DIR, llm_answers, read_json, write_json
+from common import DATA_DIR, llm_answers, read_json, street_value, write_json
 
 BATCH = 25
 IN_FILE = DATA_DIR / "ulice_wikidata.json"
@@ -66,7 +66,7 @@ def main() -> None:
     puvodni_pocet = len(hotovo)
 
     for u in ulice:
-        if u["po_je_clovek"] and u["nazev"] not in hotovo:
+        if u["po_je_clovek"] and street_value(hotovo, u) is None:
             hotovo[u["nazev"]] = {
                 "kategorie": "osoba",
                 "vysvetleni": u["po_nazev"] or "",
@@ -76,7 +76,7 @@ def main() -> None:
     if len(hotovo) != puvodni_pocet or not OUT_FILE.exists():
         write_json(OUT_FILE, hotovo)
 
-    zbyva = list(dict.fromkeys(u["nazev"] for u in ulice if u["nazev"] not in hotovo))
+    zbyva = list(dict.fromkeys(u["nazev"] for u in ulice if street_value(hotovo, u) is None))
     print(f"K LLM klasifikaci zbývá {len(zbyva)} názvů (dávky po {BATCH}).")
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if zbyva and not api_key:

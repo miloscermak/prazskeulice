@@ -19,7 +19,7 @@ import sys
 import time
 import requests
 
-from common import DATA_DIR, llm_answers, read_json, write_json
+from common import DATA_DIR, llm_answers, read_json, street_value, write_json
 
 BATCH = 40
 OUT_FILE = DATA_DIR / "pohlavi_doplnene.json"
@@ -84,21 +84,21 @@ def main() -> None:
     ulice = read_json(DATA_DIR / "ulice_wikidata.json")
     klasifikace = read_json(DATA_DIR / "klasifikace.json")
     hotovo = read_json(OUT_FILE) if OUT_FILE.exists() else {}
-    jmena = dict.fromkeys(
-        u["nazev"]
-        for u in ulice
-        if klasifikace.get(u["nazev"], {}).get("kategorie") == "osoba"
-        and not u.get("pohlavi")
-        and u["nazev"] not in hotovo
-    )
+    jmena = {}
+    for u in ulice:
+        puvod = street_value(klasifikace, u, {})
+        if puvod.get("kategorie") != "osoba" or u.get("pohlavi") or street_value(hotovo, u):
+            continue
+        klic = u["qid"] if u["qid"] in klasifikace else u["nazev"]
+        jmena[klic] = (u["nazev"], puvod.get("vysvetleni", ""))
 
     zbyva = []
-    for nazev in jmena:
+    for klic, (nazev, _) in jmena.items():
         pohlavi = heuristika(nazev)
         if pohlavi:
-            hotovo[nazev] = pohlavi
+            hotovo[klic] = pohlavi
         else:
-            zbyva.append(nazev)
+            zbyva.append(klic)
     if len(jmena) > len(zbyva) or not OUT_FILE.exists():
         write_json(OUT_FILE, hotovo)
     print(f"Heuristika vyřešila {len(jmena) - len(zbyva)} názvů. K LLM zbývá {len(zbyva)}.")
@@ -110,8 +110,8 @@ def main() -> None:
     for i in range(0, len(zbyva), BATCH):
         davka = zbyva[i : i + BATCH]
         polozky = [
-            {"id": item_id, "nazev": nazev, "puvod": klasifikace[nazev].get("vysvetleni", "")}
-            for item_id, nazev in enumerate(davka, 1)
+            {"id": item_id, "nazev": jmena[klic][0], "puvod": jmena[klic][1]}
+            for item_id, klic in enumerate(davka, 1)
         ]
         prompt = PROMPT.format(ulice=json.dumps(polozky, ensure_ascii=False))
         try:

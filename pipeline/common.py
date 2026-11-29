@@ -7,6 +7,13 @@ API_URL = "https://openrouter.ai/api/v1/chat/completions"
 DATA_DIR = Path(__file__).parent / "data"
 
 
+def street_value(values, street, default=None):
+    # Starší odpovědi jsou podle názvu. Ruční revize může rozlišit stejnojmenné ulice.
+    if street["qid"] in values:
+        return values[street["qid"]]
+    return values.get(street["nazev"], default)
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
