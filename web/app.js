@@ -230,6 +230,12 @@ function initSearch(streets) {
     out.append(...hits.map(streetCard));
   });
 
+  const linkedStreet = new URLSearchParams(window.location.search).get("ulice");
+  if (linkedStreet) {
+    input.value = linkedStreet;
+    input.dispatchEvent(new Event("input"));
+  }
+
   const browse = id("nahodna-cedule");
   const reviewed = streets.filter(street => street.z === "revize" && street.o && !street.m && !street.r);
   if (reviewed.length) {
