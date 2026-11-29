@@ -1,5 +1,7 @@
 # Jak vznikl web Pražské ulice v číslech: technický postup
 
+Text popisuje první vydání. Aktuální metodiku a čísla uvádí [web](web/jak-vznikl.html).
+
 ## Zadání
 
 Výchozí prompt pro Claude:
@@ -20,7 +22,7 @@ Klíčová je vlastnost **P138 („pojmenováno po")**: měla ji vyplněnou 3 83
 
 Zbylých 6 911 názvů klasifikoval Claude Haiku přes OpenRouter, v dávkách po 25, do 12 pevných kategorií (osoba, česká obec, zahraničí, rostlina, zvíře, řemeslo, pomístní název, vlastnost atd.). Skript ukládá průběh po každé dávce, takže jde kdykoli přerušit a navázat. Náklady: jednotky korun, běh cca 30 minut.
 
-Kontrola správnosti: akademický Pražský uličník uvádí 32 % ulic pojmenovaných po osobách. Pipeline, která tento údaj neznala, došla k 27,7 % (2 235 ulic). Řádová shoda potvrdila, že LLM klasifikaci lze věřit.
+První vydání zařadilo 27,7 % záznamů mezi osobnosti. [Pražský uličník](https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost) uvádí 29 % názvů po historicky doložených osobách. Skupiny lidí a bájné postavy počítá zvlášť.
 
 ## Fáze 3: Doplnění pohlaví
 
@@ -34,7 +36,7 @@ Statický single-file HTML s vanilla JS, bez frameworků. Data se načítají z 
 
 ## Fáze 5: Kvíz
 
-Interaktivní hra „skutečná, nebo vymyšlená pražská ulice?". Claude předgeneroval 55 falešných názvů napodobujících reálné pražské vzory (Za Flusárnou, Rorýsí, U Vodníkovy tůně) a uložil je přímo do JavaScriptu. Web při načtení porovná falešné názvy se skutečnými daty a případné náhodné shody z kvízu vyřadí, takže kolize s realitou nehrozí. U skutečných ulic kvíz po odpovědi zobrazí kategorii a původ názvu, hra tedy zároveň slouží jako nenápadná prohlídka datasetu. Vše běží na straně prohlížeče, bez jediného volání API.
+Interaktivní hra „skutečná, nebo vymyšlená pražská ulice?". Claude předgeneroval 55 falešných názvů napodobujících reálné pražské vzory (Za Flusárnou, Rorýsí, U Vodníkovy tůně) a uložil je přímo do JavaScriptu. Web při načtení porovná falešné názvy se skutečnými daty a případné náhodné shody z kvízu vyřadí, pokud má skutečnou ulici ve staženém souboru. U skutečných ulic kvíz po odpovědi zobrazí kategorii a původ názvu, hra tedy zároveň slouží jako nenápadná prohlídka datasetu. Vše běží na straně prohlížeče, bez jediného volání API.
 
 ## Shrnutí čísel
 

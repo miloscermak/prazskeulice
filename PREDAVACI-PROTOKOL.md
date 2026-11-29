@@ -1,5 +1,9 @@
 # PŘEDÁVACÍ PROTOKOL — Pražské ulice v číslech
 
+Tento protokol zachycuje původní předání v červenci 2026. Aktuální postup
+spuštění a údržby je v [README.md](README.md). Historická čísla níže platí
+pro první vydání. Metodiku s ověřeným srovnáním uvádí [web](web/jak-vznikl.html).
+
 Pozn.: Projekt se původně jmenoval „Pražský uličník v číslech", přejmenováno
 3. 7. 2026 kvůli kolizi s existujícím projektem Pražský uličník (Lašťovka,
 prazskyulicnik.cz).
@@ -68,8 +72,8 @@ ulice [{n, k, v}]}` (n=název, k=kategorie, v=krátké vysvětlení).
   nejednoznačné případy (Curieových, Bratří Čapků), záměrně nehádáme.
 - Zajímavost do textů: mezi eponymy bez Wikidat (méně slavní) je poměr
   16 : 1 — gender gap se s klesající slávou prohlubuje.
-- Benchmark: Pražský uličník (Lašťovka 2022) uvádí 32 % osob, 16 % obcí,
-  12 % pomístních — kategorie se nepřekrývají 1:1, řádově sedíme.
+- Digitální [Pražský uličník](https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost) uvádí 29 %
+  názvů po historicky doložených osobách. Skupiny a bájné postavy počítá zvlášť.
 
 ## Známé problémy a dluhy (seřazeno podle priority)
 

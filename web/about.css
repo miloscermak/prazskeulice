@@ -1,0 +1,35 @@
+body{line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:0 20px 100px}
+
+header{padding:64px 0 20px;text-align:center}
+.hero-sign{font-size:clamp(24px,4.6vw,40px);font-weight:600;padding:.45em .8em .55em;line-height:1.22;max-width:100%}
+header p.sub{max-width:560px;margin:22px auto 0;color:#5b5449}
+
+h2{
+  font-family:var(--sign-font);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  font-size:21px;
+  font-weight:500;
+  color:var(--enamel);
+  margin:52px 0 12px;
+}
+p{margin:14px 0}
+blockquote{
+  margin:18px 0;
+  padding:14px 18px;
+  background:var(--paper);
+  border-left:4px solid var(--enamel);
+  border-radius:0 6px 6px 0;
+  font-style:italic;
+  color:#4b453b;
+}
+strong{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:15.5px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:var(--sign-font);text-transform:uppercase;letter-spacing:.05em;font-weight:500;font-size:14px;background:var(--plaster)}
+tr:last-child td{border-bottom:none}
+td:last-child{font-family:var(--mono);font-size:14.5px}
+.zpet{margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
+.zpet a{font-family:var(--mono);font-size:14px;text-decoration:none}
+.zpet a:hover{text-decoration:underline}

@@ -1,0 +1,89 @@
+main{max-width:920px;margin:0 auto;padding:0 20px 100px}
+
+/* ---------- hero ---------- */
+header{padding:76px 0 44px;text-align:center}
+.hero-sign{font-size:clamp(30px,6.4vw,58px);font-weight:600;padding:.45em .8em .55em;line-height:1.22;max-width:100%}
+header p.sub{max-width:560px;margin:26px auto 0;color:#5b5449}
+
+/* ---------- sekce ---------- */
+section{margin-top:84px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.sec-head .sign{font-size:19px;font-weight:500}
+.sec-head .note{color:#6b6355;font-size:15px}
+.lede{max-width:640px;color:#4b453b;margin:8px 0 26px}
+
+/* ---------- kategorie: bar chart z cedulí ---------- */
+.bar-row{display:grid;grid-template-columns:200px minmax(0,1fr) 9.5em;gap:12px;align-items:center;margin:9px 0}
+.bar-label{font-family:var(--sign-font);text-transform:uppercase;letter-spacing:.04em;font-size:14.5px;text-align:right;color:#3d372e}
+.bar-track{height:34px}
+.bar{
+  height:100%;border-radius:4px;
+  background:linear-gradient(160deg,var(--enamel),var(--enamel-dark));
+  box-shadow:0 2px 5px rgba(38,34,28,.22),inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.bar-val{font-family:var(--mono);font-size:13.5px;color:#5b5449;text-align:right;white-space:nowrap}
+@media (max-width:640px){
+  .bar-row{grid-template-columns:minmax(0,1fr) 8em;row-gap:4px}
+  .bar-label{grid-column:1/-1;text-align:left}
+}
+
+/* ---------- gender ---------- */
+.gender{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.gender .sign{display:block;text-align:center;padding:26px 10px 30px}
+.gender .num{font-size:clamp(44px,8vw,76px);font-weight:600;line-height:1}
+.gender .pct{font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:14px;opacity:.85;margin-top:6px}
+.gender-note{margin-top:16px;font-size:15px;color:#6b6355;max-width:600px}
+@media (max-width:540px){.gender{grid-template-columns:1fr}}
+
+/* ---------- funfakty ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px;margin-top:26px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.fact h3{font-family:var(--sign-font);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--enamel-dark);margin-bottom:8px}
+.fact .big{font-family:var(--mono);font-size:15px}
+.fact ul{list-style:none}
+.fact li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-size:15px}
+.fact li span:last-child{font-family:var(--mono);color:#6b6355}
+
+/* ---------- hledání ---------- */
+.search-box{margin-top:26px}
+.search-box input{
+  width:100%;font:inherit;font-size:18px;padding:14px 18px;
+  border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);
+}
+.search-box input:focus{outline:3px solid var(--blue);outline-offset:2px}
+#vysledky{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.hit{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hit .sign{font-size:16px;font-weight:500;padding:.35em .8em;max-width:100%;overflow-wrap:anywhere}
+.search-hint,.hit .meta{font-size:14.5px;color:#5b5449}
+.hit .kat{font-family:var(--mono);font-size:12.5px;background:#26221c;color:var(--plaster);padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- kvíz ---------- */
+.kviz-box{margin-top:26px;text-align:center}
+.kviz-sign{font-size:clamp(22px,5vw,34px);font-weight:600;padding:.5em 1em;min-width:min(420px,90%);max-width:100%;overflow-wrap:anywhere}
+.kviz-btns{margin-top:22px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.kviz-btns button{
+  font-family:var(--sign-font);text-transform:uppercase;letter-spacing:.06em;font-size:16px;
+  padding:12px 26px;border-radius:6px;cursor:pointer;
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+}
+.kviz-btns button:hover{background:var(--ink);color:var(--plaster)}
+.kviz-btns button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#kviz-feedback{margin-top:16px;min-height:1.6em;font-size:16px}
+#kviz-feedback .spravne{color:#1d6b34;font-weight:600}
+#kviz-feedback .spatne{color:var(--enamel-dark);font-weight:600}
+.kviz-skore{margin-top:6px;font-family:var(--mono);font-size:13.5px;color:#6b6355}
+
+footer{margin-top:100px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:#6b6355}
+#data-status{margin-top:24px}
+.search-hint{margin-top:10px}
+
+.inspiruj-wrap{margin-top:100px}
+.inspiruj{
+  display:block;max-width:560px;margin:0 auto;padding:26px 30px;
+  background:#FAF8F4;border:1px solid #E8E1D3;border-radius:16px;
+  text-decoration:none;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;
+  color:#1A1815;line-height:1.55;
+}
+.inspiruj-logo{display:inline-flex;align-items:center;font-weight:500;font-size:22px;letter-spacing:-.025em}
+.inspiruj-logo svg{margin:0 3px;flex:none;fill:#C67700}
+.inspiruj-text{display:block;margin-top:10px;font-size:15px}

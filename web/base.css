@@ -1,0 +1,33 @@
+:root{
+  --enamel:#AF1E2A;        /* smalt pražské cedule */
+  --enamel-dark:#8C1622;
+  --blue:#1D4E9E;          /* modrá orientačních čísel */
+  --plaster:#EDE8DD;       /* omítka */
+  --ink:#26221c;
+  --paper:#FBF9F3;
+  --line:#d8d2c4;
+  --sign-font:'Oswald',sans-serif;
+  --body-font:'IBM Plex Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--plaster);color:var(--ink);font-family:var(--body-font);line-height:1.6;font-size:17px}
+/* ---------- smaltovaná cedule ---------- */
+.sign{
+  background:linear-gradient(160deg,var(--enamel) 0%,var(--enamel-dark) 100%);
+  color:#fff;
+  border:3px solid #fff;
+  outline:1px solid rgba(0,0,0,.25);
+  border-radius:6px;
+  box-shadow:0 3px 10px rgba(38,34,28,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  font-family:var(--sign-font);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  padding:.5em 1em;
+  display:inline-block;
+}
+.sign.blue{background:linear-gradient(160deg,#2458af,#173e80)}
+.sign small{display:block;font-size:.42em;font-weight:400;letter-spacing:.28em;opacity:.85;margin-bottom:.3em}
+
+a{color:var(--blue)}
+[hidden]{display:none!important}

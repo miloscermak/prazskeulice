@@ -1,60 +1,50 @@
 # Pražské ulice v číslech
 
-Statistiky a funfakty o názvech cca 7 800 pražských ulic a náměstí.
-Pipeline: Wikidata (SPARQL) → LLM doklasifikace (OpenRouter) → statický web.
+Statistiky o názvech pražských ulic a náměstí, vyhledávání jejich původu
+a kvíz. Web pracuje se staženým souborem 8 066 záznamů z Wikidat.
 
-## Spuštění
+## Spuštění webu
+
+Otevři `web/index.html` v prohlížeči. Data už jsou v repozitáři.
+Web běží i z disku. Netlify publikuje složku `web/` přímo.
+
+## Přegenerování webových dat
+
+Ze složky projektu spusť `python3 pipeline/03_sestav_data.py`.
+Skript vytvoří `web/data.js` z uložených JSON souborů.
+K tomuto kroku stačí Python 3.10 nebo novější.
+
+## Aktualizace zdrojových dat
+
+Spusť z kořene projektu. Kroky 02 a 04 používají OpenRouter, pokud ještě
+zbývají názvy k doplnění. Před jejich spuštěním v takovém případě nastav
+`OPENROUTER_API_KEY` v prostředí.
 
 ```bash
-cd pipeline
-pip install -r requirements.txt
+python3 -m venv pipeline/.venv
+source pipeline/.venv/bin/activate
+python -m pip install -r pipeline/requirements.txt
 
-python 01_stahni_wikidata.py        # stáhne ulice + P138 z Wikidat (~1 min)
-
-export OPENROUTER_API_KEY=sk-or-...
-python 02_klasifikuj_llm.py         # doklasifikuje zbytek (dávky po 25, jde přerušit)
-
-python 03_sestav_data.py            # spočítá statistiky → web/data.js
-open ../web/index.html
+python pipeline/01_stahni_wikidata.py
+python pipeline/02_klasifikuj_llm.py
+python pipeline/04_pohlavi.py
+python pipeline/03_sestav_data.py
 ```
 
-Web je čistě statický (jeden HTML + jeden data.js), funguje z disku
-i z GitHub Pages. Dokud nepustíš pipeline, běží na ukázkových datech
-(vidíš badge „ukázková data").
+- **01** stáhne z Wikidat názvy ulic a náměstí a údaje o tom, po kom nebo
+  po čem se jmenují (P138). U více možností uchová jejich identifikátory.
+- **02** přiřadí kategorii. Při opakovaném spuštění použije uložené odpovědi
+  a ruční opravy. Další dávka jde do modelu jen pro dosud nezařazené názvy.
+- **04** doplní pohlaví tam, kde v kategorii „osobnosti“ chybí. Nejprve
+  zkusí jazyková pravidla, u zbytku použije model. Ukládá i výsledek „nejasné“.
+- **03** sestaví statistiky a vyhledávací data. Chybějící klasifikace mají
+  vlastní položku „nezařazeno“. Podíly mužů a žen se počítají z ulic, kde
+  je v datech jedno z těchto dvou pohlaví.
 
-## Jak to funguje
+## Jak číst výsledky
 
-1. **01** – SPARQL dotaz stáhne všechny položky typu ulice/náměstí ležící
-   v Praze (P131* → Q1085). U ulic s vyplněnou vlastností **P138
-   („pojmenováno po")** rovnou přibere: je to člověk? pohlaví, profese,
-   roky života, občanství.
-2. **02** – Ulice s P138 = člověk dostanou kategorii `osoba` zadarmo.
-   Zbytek klasifikuje LLM do 12 pevných kategorií (osoba, světci a církev,
-   česká obec, česká geografie, zahraničí, rostlina, zvíře, řemeslo,
-   událost/datum, pomístní název, vlastnost, ostatní). Průběh se ukládá
-   po každé dávce, skript umí navázat.
-3. **03** – Sloučení, statistiky (kategorie, gender gap, profese, století
-   narození, občanství) + jazykové funfakty počítané přímo z názvů
-   (nejdelší/nejkratší, koncovky, předložkové názvy, první písmena).
-
-## Sanity check
-
-Pražský uličník (Lašťovka a kol., 2022) uvádí: 32 % osoby, 23 % místo/
-poloha/charakter, 16 % obce, 12 % pomístní názvy. Pokud výsledky pipeline
-vyjdou řádově jinak, něco je špatně — nejspíš pokrytí Wikidat nebo prompt.
-
-## Známé limity
-
-- Wikidata nemusí mít úplně všech ~7 800 ulic; skript 01 vypíše počet,
-  porovnej s očekáváním. Chybějící lze doplnit z RÚIAN (ČÚZK) nebo OSM.
-- LLM klasifikace je odhad, ne úřední pravda. U sporných případů je
-  autorita prazskyulicnik.cz.
-- Jedna ulice může mít víc motivací názvu (Vinohradská…), bereme jednu.
-
-## Nápady na v2
-
-- Kvíz „skutečná, nebo vymyšlená pražská ulice?"
-- Mapa světa: kam všude ukazují názvy podle cizích měst a zemí
-- Crossover s projektem Ve vahách: ulice seřazené podle dnešní slávy
-  osob, po kterých se jmenují
-- Historická vrstva: přejmenování (Stalinova → Vinohradská…)
+Stažené položky zachycují stav Wikidat v době sběru. Mohou obsahovat
+duplicitní a historické názvy i další prostranství. Původ názvu je u řady
+ulic odhadem modelu. Ručně opravené záznamy mají v `klasifikace.json`
+pole `zdroj: revize` a odkaz. Pro dohledání jednotlivých názvů a jejich
+historie slouží [Pražský uličník](https://prazskyulicnik.cz/).
