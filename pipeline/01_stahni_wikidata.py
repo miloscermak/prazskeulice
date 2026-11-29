@@ -25,12 +25,13 @@ OUT_FILE = DATA_DIR / "ulice_wikidata.json"
 
 # Q79007 = ulice, Q174782 = náměstí
 QUERY = """
-SELECT DISTINCT ?ulice ?uliceLabel ?po ?poLabel ?poTyp ?pohlavi ?profeseLabel
+SELECT DISTINCT ?ulice ?uliceLabel ?uredniNazev ?po ?poLabel ?poTyp ?pohlavi ?profeseLabel
        ?narozeni ?umrti ?obcanstviLabel
 WHERE {
   VALUES ?typ { wd:Q79007 wd:Q174782 }
   ?ulice wdt:P31 ?typ ;
          wdt:P131* wd:Q1085 .
+  OPTIONAL { ?ulice wdt:P1448 ?uredniNazev . FILTER(LANG(?uredniNazev) = "cs") }
   OPTIONAL {
     ?ulice wdt:P138 ?po .
     OPTIONAL { ?po wdt:P31 wd:Q5 . BIND(wd:Q5 AS ?poTyp) }
@@ -86,11 +87,13 @@ def street_records(rows: list[dict]) -> list[dict]:
     ulice = {}
     for binding in rows:
         u_qid = qid(val(binding, "ulice"))
-        nazev = (val(binding, "uliceLabel") or "").strip()
-        if not u_qid or not nazev or nazev == u_qid:
-            raise ValueError(f"Chybí název nebo identifikátor ulice ({u_qid}).")
-
-        u = ulice.setdefault(u_qid, {"nazev": nazev, "eponymy": {}})
+        if not u_qid:
+            raise ValueError("Chybí identifikátor ulice.")
+        popisek = (val(binding, "uliceLabel") or "").strip()
+        u = ulice.setdefault(u_qid, {"popisek": popisek, "uredni_nazvy": set(), "eponymy": {}})
+        uredni_nazev = (val(binding, "uredniNazev") or "").strip()
+        if uredni_nazev:
+            u["uredni_nazvy"].add(uredni_nazev)
         po_qid = qid(val(binding, "po"))
         if not po_qid:
             continue
@@ -113,12 +116,16 @@ def street_records(rows: list[dict]) -> list[dict]:
 
     zaznamy = []
     for u_qid, u in ulice.items():
+        # Český úřední název má přednost před popiskem typu „Papírenská (Praha)“.
+        nazev = single_value(u["uredni_nazvy"]) or u["popisek"]
+        if not nazev or nazev == u_qid:
+            raise ValueError(f"Chybí název ulice ({u_qid}).")
         eponymy = u["eponymy"]
         po_qid = single_value(eponymy.keys())
         po = eponymy.get(po_qid, {})
         zaznam = {
             "qid": u_qid,
-            "nazev": u["nazev"],
+            "nazev": nazev,
             "po_qid": po_qid,
             "po_nazev": po.get("nazev"),
             "po_je_clovek": po.get("clovek", False),
