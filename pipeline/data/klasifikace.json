@@ -6620,9 +6620,10 @@
   "zdroj": "llm"
  },
  "Apolinářská": {
-  "kategorie": "svaty_cirkev",
-  "vysvetleni": "Po svatém Apolinářovi",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle kostela sv. Apolináře",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost"
  },
  "Bezinková": {
   "kategorie": "rostlina",
@@ -7880,9 +7881,10 @@
   "zdroj": "llm"
  },
  "Mendíků": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle osoby Mendík",
-  "zdroj": "llm"
+  "kategorie": "remeslo_profese",
+  "vysvetleni": "podle označení mendík",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost"
  },
  "Meruňková": {
   "kategorie": "rostlina",
@@ -11860,9 +11862,10 @@
   "zdroj": "llm"
  },
  "Za Avií": {
-  "kategorie": "osoba",
-  "vysvetleni": "po společnosti Avia",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle polohy za továrnou Avia",
+  "zdroj": "revize",
+  "odkaz": "https://prazdnedomy.cz/domy/objekty/detail/8045-avia-letnany"
  },
  "Za Kačabkou": {
   "kategorie": "mistni_nazev",
@@ -12485,14 +12488,16 @@
   "zdroj": "llm"
  },
  "Penízovková": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "po obci Penízovka",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě penízovce",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q46320475"
  },
  "Pýchavková": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "po obci Pýchavka",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě pýchavce",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q46320493"
  },
  "Nad Libeřským potokem": {
   "kategorie": "geografie_cz",
@@ -14800,14 +14805,16 @@
   "zdroj": "llm"
  },
  "Chorošová": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "Podle obce Choroš",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě choroši",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q46343383"
  },
  "Lošáková": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "Podle obce Lošákov",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě lošáku",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q46343406"
  },
  "Kramolínská": {
   "kategorie": "obec_cz",
@@ -15001,8 +15008,9 @@
  },
  "Kuní": {
   "kategorie": "zvire",
-  "vysvetleni": "Podle zvířete kun",
-  "zdroj": "llm"
+  "vysvetleni": "podle kuny",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q45603099"
  },
  "Liščí": {
   "kategorie": "zvire",
@@ -16060,9 +16068,10 @@
   "zdroj": "llm"
  },
  "Vratičová": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle osoby Vratič",
-  "zdroj": "llm"
+  "kategorie": "rostlina",
+  "vysvetleni": "po rostlině vratiči",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q45435824"
  },
  "Vrbková": {
   "kategorie": "rostlina",
@@ -16125,9 +16134,10 @@
   "zdroj": "llm"
  },
  "Křivatcová": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle osoby Křivatec",
-  "zdroj": "llm"
+  "kategorie": "rostlina",
+  "vysvetleni": "po rostlině křivatci",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q45440073"
  },
  "Lačnovská": {
   "kategorie": "obec_cz",
@@ -18740,29 +18750,34 @@
   "zdroj": "llm"
  },
  "Křemenáčová": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby jménem Křemenáč",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě křemenáči",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Pečárková": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby jménem Pečár",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě pečárce",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Kozáková": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby jménem Kozák",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě kozáku",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Čirůvková": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby jménem Čirův",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě čirůvce",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Smržová": {
-  "kategorie": "rostlina",
-  "vysvetleni": "Podle smrže, houby",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě smrži",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Broskvoňová": {
   "kategorie": "rostlina",
@@ -18985,14 +19000,16 @@
   "zdroj": "llm"
  },
  "Hlívová": {
-  "kategorie": "rostlina",
-  "vysvetleni": "Hlívová - podle houby hlíva",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě hlívě",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Strakošová": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "Strakošová - podle obce Strakoš",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě zvané klouzek strakoš",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Křišťálová": {
   "kategorie": "vlastnost",
@@ -21169,11 +21186,6 @@
   "vysvetleni": "podle zelené louky v krajině",
   "zdroj": "llm"
  },
- "K Šafránci": {
-  "kategorie": "rostlina",
-  "vysvetleni": "podle šafránce, květiny rostoucí zde",
-  "zdroj": "llm"
- },
  "K Šedivce": {
   "kategorie": "zvire",
   "vysvetleni": "podle šedivce, druhu ryby",
@@ -21857,11 +21869,6 @@
  "Lipí": {
   "kategorie": "rostlina",
   "vysvetleni": "po stromě lípa",
-  "zdroj": "llm"
- },
- "Listopadu": {
-  "kategorie": "udalost_datum",
-  "vysvetleni": "po měsíci listopadu",
   "zdroj": "llm"
  },
  "Listova": {
@@ -23756,8 +23763,9 @@
  },
  "Papírenská": {
   "kategorie": "remeslo_profese",
-  "vysvetleni": "po papírenství, výrobě papíru",
-  "zdroj": "llm"
+  "vysvetleni": "po papírně v Císařském mlýně",
+  "zdroj": "revize",
+  "odkaz": "https://www.bubenec.eu/papirenska/"
  },
  "Papírníkova": {
   "kategorie": "remeslo_profese",
@@ -27484,11 +27492,6 @@
   "vysvetleni": "Podle vlastnosti cvičební",
   "zdroj": "llm"
  },
- "Částavina": {
-  "kategorie": "rostlina",
-  "vysvetleni": "Podle rostliny částava",
-  "zdroj": "llm"
- },
  "Kymrova": {
   "kategorie": "osoba",
   "vysvetleni": "Podle osoby Kymr",
@@ -28987,11 +28990,6 @@
  "Malá Tyršovka": {
   "kategorie": "osoba",
   "vysvetleni": "Podle Miroslava Tyrše",
-  "zdroj": "llm"
- },
- "Na Neklanci": {
-  "kategorie": "mistni_nazev",
-  "vysvetleni": "Místní název, původ nejasný",
   "zdroj": "llm"
  },
  "Na odbočce": {
@@ -31316,8 +31314,9 @@
  },
  "Voříškova": {
   "kategorie": "osoba",
-  "vysvetleni": "po osobě Voříšek",
-  "zdroj": "llm"
+  "vysvetleni": "Jan Hugo Voříšek, hudební skladatel",
+  "zdroj": "revize",
+  "odkaz": "https://dspace.cuni.cz/handle/20.500.11956/51596"
  },
  "Vostrého": {
   "kategorie": "osoba",
@@ -31482,11 +31481,6 @@
  "Zachova": {
   "kategorie": "obec_cz",
   "vysvetleni": "Podle obce Zachova",
-  "zdroj": "llm"
- },
- "Západlá": {
-  "kategorie": "vlastnost",
-  "vysvetleni": "Podle polohy západní",
   "zdroj": "llm"
  },
  "Na závěji": {
@@ -38095,19 +38089,22 @@
   "zdroj": "llm"
  },
  "Holubinková": {
-  "kategorie": "rostlina",
-  "vysvetleni": "podle rostliny holubinka",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě holubince",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Májovková": {
-  "kategorie": "rostlina",
-  "vysvetleni": "podle květiny máj",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě zvané čirůvka májovka",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Kotrčová": {
-  "kategorie": "rostlina",
-  "vysvetleni": "podle rostliny kotrč",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě kotrči",
+  "zdroj": "revize",
+  "odkaz": "https://www.lidovky.cz/domov/nove-ulice-pojmenovali-po-houbach.A080409_000035_ln_noviny_sko"
  },
  "Nad potůčkem": {
   "kategorie": "geografie_cz",
@@ -38835,14 +38832,16 @@
   "zdroj": "llm"
  },
  "Mecháčková": {
-  "kategorie": "osoba",
-  "vysvetleni": "po osobě Mecháček",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě mecháčku síťnatém",
+  "zdroj": "revize",
+  "odkaz": "https://ekolist.cz/cz/zpravodajstvi/zpravy/cast-bezrucovych-sadu-na-vinohradech-ponese-jmeno-bratri-capku"
  },
  "Patyčková": {
-  "kategorie": "osoba",
-  "vysvetleni": "po osobě Patyčka",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě patyčce černozelené",
+  "zdroj": "revize",
+  "odkaz": "https://ekolist.cz/cz/zpravodajstvi/zpravy/cast-bezrucovych-sadu-na-vinohradech-ponese-jmeno-bratri-capku"
  },
  "Morávkův park": {
   "kategorie": "osoba",
@@ -38850,9 +38849,10 @@
   "zdroj": "llm"
  },
  "Kačenková": {
-  "kategorie": "osoba",
-  "vysvetleni": "po osobě Kačenka",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po houbě kačence české",
+  "zdroj": "revize",
+  "odkaz": "https://ekolist.cz/cz/zpravodajstvi/zpravy/cast-bezrucovych-sadu-na-vinohradech-ponese-jmeno-bratri-capku"
  },
  "Hlavatecká": {
   "kategorie": "osoba",
@@ -40185,14 +40185,16 @@
   "zdroj": "llm"
  },
  "Devětsilová": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby Devětsila",
-  "zdroj": "llm"
+  "kategorie": "rostlina",
+  "vysvetleni": "po rostlině devětsilu",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost"
  },
  "Denivková": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby Denivka",
-  "zdroj": "llm"
+  "kategorie": "rostlina",
+  "vysvetleni": "po rostlině denivce",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost"
  },
  "Rajtoralova": {
   "kategorie": "osoba",
@@ -40298,5 +40300,11 @@
   "kategorie": "osoba",
   "vysvetleni": "Pechar, místní osobnost",
   "zdroj": "llm"
+ },
+ "Na Šťáhlavce": {
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle místního názvu Šťáhlavka",
+  "zdroj": "revize",
+  "odkaz": "https://www.wikidata.org/wiki/Q43389479"
  }
 }

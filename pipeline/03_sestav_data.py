@@ -7,10 +7,15 @@ a vygeneruje web/data.js (JS soubor, aby web fungoval i z file://).
 import json
 import re
 from collections import Counter
-from pathlib import Path
+from unicodedata import normalize
 
-DATA_DIR = Path(__file__).parent / "data"
-WEB_FILE = Path(__file__).parent.parent / "web" / "data.js"
+from common import DATA_DIR, read_json, write_text
+
+WEB_FILE = DATA_DIR.parent.parent / "web" / "data.js"
+PREDLOZKY = set(
+    "bez do k ke ku kolem kol mezi mimo na nad nade naproti o od ode okolo po pod pode podle "
+    "pro proti před přede přes při s se skrz u v ve vedle vůči z za ze".split()
+)
 
 
 def profese_skupina(profese: list[str]) -> str:
@@ -35,43 +40,39 @@ def profese_skupina(profese: list[str]) -> str:
 
 
 def main() -> None:
-    ulice = json.loads((DATA_DIR / "ulice_wikidata.json").read_text(encoding="utf-8"))
-    klasifikace = json.loads((DATA_DIR / "klasifikace.json").read_text(encoding="utf-8"))
+    ulice = read_json(DATA_DIR / "ulice_wikidata.json")
+    if not ulice:
+        raise SystemExit("Seznam ulic je prázdný. Stávající webová data zůstávají uložená.")
+    klasifikace = read_json(DATA_DIR / "klasifikace.json")
     pohlavi_dopl = {}
     if (DATA_DIR / "pohlavi_doplnene.json").exists():
-        pohlavi_dopl = json.loads(
-            (DATA_DIR / "pohlavi_doplnene.json").read_text(encoding="utf-8")
-        )
+        pohlavi_dopl = read_json(DATA_DIR / "pohlavi_doplnene.json")
         print(f"Načteno doplněné pohlaví pro {len(pohlavi_dopl)} ulic (skript 04).")
 
     kategorie = Counter()
     pohlavi = Counter()
     profese = Counter()
-    stoleti = Counter()
-    zeme = Counter()
     zaznamy = []
 
     for u in ulice:
-        k = klasifikace.get(u["nazev"], {"kategorie": "ostatni", "vysvetleni": ""})
+        nazev = normalize("NFC", u["nazev"].strip())
+        if not nazev:
+            raise SystemExit(f"Záznam {u['qid']} nemá název. Webová data se nepřepsala.")
+        k = klasifikace.get(u["nazev"], {"kategorie": "nezarazeno", "vysvetleni": ""})
         kategorie[k["kategorie"]] += 1
         zaznamy.append(
-            {"n": u["nazev"], "k": k["kategorie"], "v": k.get("vysvetleni", "")}
+            {"n": nazev, "k": k["kategorie"], "v": k.get("vysvetleni", "")}
         )
         if k["kategorie"] == "osoba":
             p = u.get("pohlavi") or pohlavi_dopl.get(u["nazev"])
-            if p:
+            if p in ("muž", "žena"):
                 pohlavi[p] += 1
             else:
                 pohlavi["neznámé"] += 1
             if u.get("profese"):
                 profese[profese_skupina(u["profese"])] += 1
-            if u.get("narozeni") and u["narozeni"].lstrip("-").isdigit():
-                stoleti[f"{(int(u['narozeni']) - 1) // 100 + 1}. století"] += 1
-            if u.get("obcanstvi"):
-                zeme[u["obcanstvi"]] += 1
-
-    # jazykové funfakty přímo z názvů
-    nazvy = [u["nazev"] for u in ulice if u["nazev"]]
+    # Jazykové statistiky používají stejné názvy jako vyhledávání.
+    nazvy = [zaznam["n"] for zaznam in zaznamy]
     delky = sorted(nazvy, key=len)
     pripony = Counter()
     for n in nazvy:
@@ -80,31 +81,48 @@ def main() -> None:
             if slovo.endswith(prip):
                 pripony["-" + prip] += 1
                 break
-    prvni_pismena = Counter(n[0].upper() for n in nazvy)
-    na_ulice = sum(1 for n in nazvy if n.lower().startswith(("na ", "nad ", "pod ", "u ", "k ", "v ", "za ", "mezi ")))
+    prvni_pismena = Counter(
+        "Ch" if n.lower().startswith("ch") else n[0].upper()
+        for n in nazvy
+        if n[0].isalpha()
+    )
+    predlozkove = 0
+    for n in nazvy:
+        slova = n.lower().split(maxsplit=1)
+        if len(slova) == 2 and slova[0] in PREDLOZKY:
+            predlozkove += 1
+
 
     data = {
-        "demo": False,
         "celkem": len(ulice),
         "kategorie": dict(kategorie.most_common()),
         "pohlavi": dict(pohlavi),
-        "profese": dict(profese.most_common(12)),
-        "stoleti": dict(sorted(stoleti.items())),
-        "zeme": dict(zeme.most_common(10)),
+        "profese": dict(profese.most_common()),
         "jazyk": {
             "nejdelsi": delky[-5:][::-1],
             "nejkratsi": delky[:5],
             "pripony": dict(pripony.most_common()),
-            "predlozkove": na_ulice,
+            "predlozkove": predlozkove,
             "pismena": dict(prvni_pismena.most_common()),
         },
         "ulice": zaznamy,
     }
 
-    WEB_FILE.write_text(
-        "window.ULICE_DATA = " + json.dumps(data, ensure_ascii=False) + ";",
-        encoding="utf-8",
-    )
+    # Jeden záznam na řádek usnadňuje kontrolu změn v Gitu.
+    radky = ["window.ULICE_DATA = {"]
+    for klic, hodnota in data.items():
+        if klic != "ulice":
+            radky.append(f'  "{klic}": {json.dumps(hodnota, ensure_ascii=False)},')
+    radky.append('  "ulice": [')
+    radky.append(",\n".join(
+        "    " + json.dumps(zaznam, ensure_ascii=False, separators=(",", ":"))
+        for zaznam in zaznamy
+    ))
+    radky.extend(["  ]", "};", ""])
+    write_text(WEB_FILE, "\n".join(radky))
+    if kategorie["nezarazeno"]:
+        print(f"Bez klasifikace: {kategorie['nezarazeno']} záznamů.")
+
     print(f"Hotovo → {WEB_FILE}")
     print(f"Celkem {len(ulice)} ulic. Kategorie:")
     for k, v in kategorie.most_common():

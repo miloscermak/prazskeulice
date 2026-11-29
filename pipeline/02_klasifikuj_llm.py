@@ -32,6 +32,7 @@ KATEGORIE = [
     "geografie_cz",     # české hory, řeky, kraje (Šumavská, Vltavská)
     "zahranici",        # cizí města, země, regiony (Pařížská, Norská)
     "rostlina",         # (Šeříková, Lipová, Pomněnková)
+    "houba",            # (Čirůvková, Křemenáčová, Pečárková)
     "zvire",            # (Sokolí, Jelení, Poštolčí)
     "remeslo_profese",  # řemesla a profese (Provaznická, Platnéřská)
     "udalost_datum",    # události a data (5. května, Pražského povstání)
