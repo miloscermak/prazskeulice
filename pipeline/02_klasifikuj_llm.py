@@ -26,7 +26,9 @@ IN_FILE = DATA_DIR / "ulice_wikidata.json"
 OUT_FILE = DATA_DIR / "klasifikace.json"
 
 KATEGORIE = [
-    "osoba",            # konkrétní člověk (Jungmannova, Seifertova)
+    "osoba",            # historicky doložená osoba (Jungmannova, Seifertova)
+    "skupina",          # rodina nebo skupina historicky doložených lidí
+    "postava",          # bájná nebo literární postava
     "svaty_cirkev",     # světci, církevní pojmy (Anenská, Dušní, U Anděla)
     "obec_cz",          # česká obec či město (Kolínská, Benešovská)
     "geografie_cz",     # české hory, řeky, kraje (Šumavská, Vltavská)

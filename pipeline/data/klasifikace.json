@@ -575,9 +575,10 @@
   "zdroj": "wikidata"
  },
  "Bratří Čapků": {
-  "kategorie": "osoba",
-  "vysvetleni": "bratři Čapkové",
-  "zdroj": "wikidata"
+  "kategorie": "skupina",
+  "vysvetleni": "spisovatel Karel a spisovatel a výtvarník Josef Čapek",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059a2caa35719bd773d39"
  },
  "Brehmova": {
   "kategorie": "osoba",
@@ -2450,9 +2451,10 @@
   "zdroj": "wikidata"
  },
  "Aksamitova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Petr Aksamit",
-  "zdroj": "wikidata"
+  "kategorie": "postava",
+  "vysvetleni": "Petr Aksamit, postava z Jiráskova románu Bratrstvo",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=6760599acaa35719bd773bd5"
  },
  "Baldové": {
   "kategorie": "osoba",
@@ -5990,9 +5992,10 @@
   "zdroj": "llm"
  },
  "Klimentská": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle svatého Klimenta",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle kostela sv. Klimenta",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059cfcaa35719bd7744fc"
  },
  "Na Zderaze": {
   "kategorie": "mistni_nazev",
@@ -6476,8 +6479,9 @@
  },
  "Žitná": {
   "kategorie": "rostlina",
-  "vysvetleni": "Žito, obilnina",
-  "zdroj": "llm"
+  "vysvetleni": "podle žita, které se v ulici prodávalo",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a4ecaa35719bd775b0e"
  },
  "28. pluku": {
   "kategorie": "udalost_datum",
@@ -6486,8 +6490,9 @@
  },
  "5. května": {
   "kategorie": "udalost_datum",
-  "vysvetleni": "Osvobození Prahy 1945",
-  "zdroj": "llm"
+  "vysvetleni": "připomíná začátek Pražského povstání 5. května 1945",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=6760599acaa35719bd773bc4"
  },
  "Antonínská": {
   "kategorie": "osoba",
@@ -6535,14 +6540,16 @@
   "zdroj": "llm"
  },
  "náměstí Curieových": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po manželích Marie a Pierre Curie",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "Marie a Pierre Curieovi, vědci a nositelé Nobelovy ceny",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059f7caa35719bd774c24"
  },
  "Náměstí Kinských": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po šlechtické rodině Kinských",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "po šlechtickém rodu Kinských",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059f7caa35719bd774c38"
  },
  "Pankrácké náměstí": {
   "kategorie": "svaty_cirkev",
@@ -6576,8 +6583,9 @@
  },
  "Týnská": {
   "kategorie": "mistni_nazev",
-  "vysvetleni": "Po Chrámě Matky Boží před Týnem",
-  "zdroj": "llm"
+  "vysvetleni": "podle staroměstského Týna",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a2acaa35719bd7754da"
  },
  "Jindřišská": {
   "kategorie": "svaty_cirkev",
@@ -7556,9 +7564,10 @@
   "zdroj": "llm"
  },
  "Neklanova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po osobě Neklanova",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Neklan, bájný kníže z Kosmovy kroniky",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059f9caa35719bd774c8f"
  },
  "Novosibřinská": {
   "kategorie": "obec_cz",
@@ -7661,9 +7670,10 @@
   "zdroj": "llm"
  },
  "Přemyslovská": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po dynastie Přemyslovců",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "česká knížecí a královská dynastie Přemyslovců",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0fcaa35719bd775061"
  },
  "Přibyslavská": {
   "kategorie": "obec_cz",
@@ -7691,9 +7701,10 @@
   "zdroj": "llm"
  },
  "Schwarzenberská": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po rodině Schwarzenbergů",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "Schwarzenbergové, někdejší majitelé Jinonic",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a17caa35719bd7751f5"
  },
  "Duchcovská": {
   "kategorie": "obec_cz",
@@ -8547,9 +8558,10 @@
   "zdroj": "llm"
  },
  "Ctiradova": {
-  "kategorie": "osoba",
-  "vysvetleni": "po osobě Ctirad",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Ctirad z pověsti o dívčí válce",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059a6caa35719bd773dd5"
  },
  "Cukrovarská": {
   "kategorie": "remeslo_profese",
@@ -9022,9 +9034,10 @@
   "zdroj": "llm"
  },
  "Perunova": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle osoby Perun",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Perun, slovanský bůh hromu a blesku",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a02caa35719bd774e0d"
  },
  "Petrohradská": {
   "kategorie": "zahranici",
@@ -9237,9 +9250,10 @@
   "zdroj": "llm"
  },
  "Vavřenova": {
-  "kategorie": "osoba",
-  "vysvetleni": "po osobě Vavřen",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Vavřena z Jiráskovy Filosofské historie",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a3fcaa35719bd77584f"
  },
  "Ve Stínadlech": {
   "kategorie": "mistni_nazev",
@@ -9562,9 +9576,10 @@
   "zdroj": "llm"
  },
  "Přemyslova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po knížeti Přemyslovi I.",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Přemysl Oráč, bájný zakladatel rodu Přemyslovců",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0fcaa35719bd775060"
  },
  "Příběnická": {
   "kategorie": "obec_cz",
@@ -9898,8 +9913,9 @@
  },
  "U Hvězdy": {
   "kategorie": "mistni_nazev",
-  "vysvetleni": "místní název, hvězdárna nebo znak",
-  "zdroj": "llm"
+  "vysvetleni": "podle obory Hvězda",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a2ccaa35719bd775547"
  },
  "U invalidovny": {
   "kategorie": "mistni_nazev",
@@ -10633,8 +10649,9 @@
  },
  "Pod altánem": {
   "kategorie": "mistni_nazev",
-  "vysvetleni": "podle stavby altánu",
-  "zdroj": "llm"
+  "vysvetleni": "podle starého pomístního názvu Altán",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a04caa35719bd774e80"
  },
  "Pod Děkankou": {
   "kategorie": "mistni_nazev",
@@ -11592,9 +11609,10 @@
   "zdroj": "llm"
  },
  "Nezamyslova": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle osoby Nezamysla",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Nezamysl, bájný kníže, syn Libuše a Přemysla",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059facaa35719bd774cb4"
  },
  "Rakovnická": {
   "kategorie": "obec_cz",
@@ -12388,9 +12406,10 @@
   "zdroj": "llm"
  },
  "Křesomyslova": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle knížete Křesomysla",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Křesomysl, kníže z pověsti o Horymírovi",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d5caa35719bd774612"
  },
  "Křimická": {
   "kategorie": "obec_cz",
@@ -12750,9 +12769,10 @@
   "zdroj": "llm"
  },
  "Meliorační": {
-  "kategorie": "vlastnost",
-  "vysvetleni": "podle melioračních prací",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle sídla Výzkumného ústavu meliorací a půd",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059e1caa35719bd77482d"
  },
  "Pod urnovým hájem": {
   "kategorie": "rostlina",
@@ -12910,9 +12930,10 @@
   "zdroj": "llm"
  },
  "Pod spravedlností": {
-  "kategorie": "vlastnost",
-  "vysvetleni": "abstraktní pojetí, spravedlnost",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle staršího názvu vrchu Belveder, kde stávala šibenice",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a08caa35719bd774f30"
  },
  "Pod třešňovkou": {
   "kategorie": "rostlina",
@@ -13060,9 +13081,10 @@
   "zdroj": "llm"
  },
  "Krokova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby Krok",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "bájný vládce Krok, otec Libuše",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d4caa35719bd7745ed"
  },
  "Krušovická": {
   "kategorie": "obec_cz",
@@ -13165,9 +13187,10 @@
   "zdroj": "llm"
  },
  "náměstí Smiřických": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po rodině Smiřických, české šlechtě",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "šlechtický rod Smiřických ze Smiřic",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059f8caa35719bd774c54"
  },
  "Brtnická": {
   "kategorie": "obec_cz",
@@ -13330,9 +13353,10 @@
   "zdroj": "llm"
  },
  "Libušina": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle Libuše, zakladatelky Prahy",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Libuše, kněžna z českých pověstí",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d9caa35719bd7746ec"
  },
  "Lidická": {
   "kategorie": "udalost_datum",
@@ -14110,9 +14134,10 @@
   "zdroj": "llm"
  },
  "Vojenova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po osobě Vojena",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Vojen, bájný kníže z Kosmovy kroniky",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a43caa35719bd77590d"
  },
  "Vokovická": {
   "kategorie": "obec_cz",
@@ -14725,9 +14750,10 @@
   "zdroj": "llm"
  },
  "sady Bratří Čapků": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle bratří Čapků, spisovatelů",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "Karel a Josef Čapkové",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a15caa35719bd77519a"
  },
  "Boční I": {
   "kategorie": "vlastnost",
@@ -15129,8 +15155,9 @@
  },
  "Čeperská": {
   "kategorie": "obec_cz",
-  "vysvetleni": "Po obci Čeperov",
-  "zdroj": "llm"
+  "vysvetleni": "podle východočeské obce Čeperka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059a7caa35719bd773e00"
  },
  "K Vinoři": {
   "kategorie": "obec_cz",
@@ -15438,9 +15465,10 @@
   "zdroj": "llm"
  },
  "U pramene": {
-  "kategorie": "geografie_cz",
-  "vysvetleni": "Podle přírodního pramene",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle místa, kde pramení Milíčovský potok",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a32caa35719bd77560b"
  },
  "K Lužinám": {
   "kategorie": "geografie_cz",
@@ -15534,8 +15562,9 @@
  },
  "Perlitová": {
   "kategorie": "ostatni",
-  "vysvetleni": "Po minerálu perlit",
-  "zdroj": "llm"
+  "vysvetleni": "podle družstva Perlit-dom, které zde stavělo domy",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a01caa35719bd774e04"
  },
  "Srnčí": {
   "kategorie": "zvire",
@@ -16770,9 +16799,10 @@
   "zdroj": "llm"
  },
  "bratranců Veverkových": {
-  "kategorie": "osoba",
-  "vysvetleni": "podle bratranců Veverkových",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "František a Václav Veverkovi, vynálezci ruchadla",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059a2caa35719bd773d37"
  },
  "Ke mlýnku": {
   "kategorie": "mistni_nazev",
@@ -16946,8 +16976,9 @@
  },
  "Vraní": {
   "kategorie": "zvire",
-  "vysvetleni": "po ptáku vranovi",
-  "zdroj": "llm"
+  "vysvetleni": "po vráně, v sousedství dalších ulic s ptačími názvy",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=679cfd5cb5d8287f239f6dd0"
  },
  "Před Remízkem": {
   "kategorie": "mistni_nazev",
@@ -16955,9 +16986,10 @@
   "zdroj": "llm"
  },
  "U Doliny": {
-  "kategorie": "geografie_cz",
-  "vysvetleni": "po přírodní formaci dolina",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle sousední ulice Dolina",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=679e222ab5d8287f239f6dd9"
  },
  "Návarovská": {
   "kategorie": "obec_cz",
@@ -17505,9 +17537,10 @@
   "zdroj": "llm"
  },
  "U zahradnictví": {
-  "kategorie": "remeslo_profese",
-  "vysvetleni": "u zahradnictví",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle zahradnictví, k němuž ulice vede",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a37caa35719bd7756e0"
  },
  "Turistická": {
   "kategorie": "vlastnost",
@@ -19628,8 +19661,10 @@
  },
  "Bacháčkova": {
   "kategorie": "osoba",
-  "vysvetleni": "Po osobě Bacháčkovi",
-  "zdroj": "llm"
+  "vysvetleni": "Martin Bacháček, učenec a rektor pražské univerzity",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=6760599ccaa35719bd773c30",
+  "pohlavi": "muž"
  },
  "Bakovská": {
   "kategorie": "osoba",
@@ -19817,9 +19852,10 @@
   "zdroj": "llm"
  },
  "Bratří Venclíků": {
-  "kategorie": "osoba",
-  "vysvetleni": "po bratřích Venclících",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "František a Josef Venclíkovi, oběti nacistické perzekuce",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059a2caa35719bd773d3b"
  },
  "Braunerova": {
   "kategorie": "osoba",
@@ -20443,8 +20479,10 @@
  },
  "Hekrova": {
   "kategorie": "osoba",
-  "vysvetleni": "po osobě Hekrovi",
-  "zdroj": "llm"
+  "vysvetleni": "Zdeněk Hekr, řezbář popravený za okupace",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059b4caa35719bd774051",
+  "pohlavi": "muž"
  },
  "Hejplíkova": {
   "kategorie": "osoba",
@@ -21342,9 +21380,10 @@
   "zdroj": "llm"
  },
  "Ke znaku": {
-  "kategorie": "vlastnost",
-  "vysvetleni": "Směr k místnímu znaku",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle místní výrobny razítek Znak",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059cdcaa35719bd7744be"
  },
  "Ke sv. Izidoru": {
   "kategorie": "svaty_cirkev",
@@ -21592,9 +21631,10 @@
   "zdroj": "llm"
  },
  "Krahulčí": {
-  "kategorie": "zvire",
-  "vysvetleni": "od ptáka krahujce",
-  "zdroj": "llm"
+  "kategorie": "obec_cz",
+  "vysvetleni": "podle vsi Krahulčí u Náchoda",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d3caa35719bd7745b9"
  },
  "Kožná": {
   "kategorie": "vlastnost",
@@ -22753,8 +22793,9 @@
  },
  "Na Podkovce": {
   "kategorie": "mistni_nazev",
-  "vysvetleni": "místní název části Prahy",
-  "zdroj": "llm"
+  "vysvetleni": "podle bývalé vinice Podkovka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059eccaa35719bd774a3e"
  },
  "Na pokraji": {
   "kategorie": "vlastnost",
@@ -23392,9 +23433,10 @@
   "zdroj": "llm"
  },
  "Nad Závěrkou": {
-  "kategorie": "geografie_cz",
-  "vysvetleni": "podle toku Závěrka",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle místa zvaného Závěrka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059f6caa35719bd774c09"
  },
  "Nad Zámečnicí": {
   "kategorie": "geografie_cz",
@@ -23463,8 +23505,9 @@
  },
  "Nedvězská": {
   "kategorie": "obec_cz",
-  "vysvetleni": "podle obce Nedvěž",
-  "zdroj": "llm"
+  "vysvetleni": "podle Nedvězí, někdejší vsi východně od Prahy",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059f9caa35719bd774c83"
  },
  "Neffova": {
   "kategorie": "osoba",
@@ -23879,8 +23922,9 @@
  },
  "Platnéřská": {
   "kategorie": "remeslo_profese",
-  "vysvetleni": "po platnéřství, práci s plechem",
-  "zdroj": "llm"
+  "vysvetleni": "po platnéřích, výrobcích plátové zbroje",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a03caa35719bd774e5e"
  },
  "Plaňanská": {
   "kategorie": "obec_cz",
@@ -24663,9 +24707,10 @@
   "zdroj": "llm"
  },
  "Rožmberská": {
-  "kategorie": "osoba",
-  "vysvetleni": "po rodině Rožmberků",
-  "zdroj": "llm"
+  "kategorie": "geografie_cz",
+  "vysvetleni": "podle rybníka Rožmberk na Třeboňsku",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a14caa35719bd775147"
  },
  "Rožnovská": {
   "kategorie": "obec_cz",
@@ -24749,8 +24794,10 @@
  },
  "Sekorova": {
   "kategorie": "osoba",
-  "vysvetleni": "po osobě jménem Sekor",
-  "zdroj": "llm"
+  "vysvetleni": "Ondřej Sekora, ilustrátor a spisovatel",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a16caa35719bd7751cb",
+  "pohlavi": "muž"
  },
  "Semická": {
   "kategorie": "obec_cz",
@@ -24818,9 +24865,10 @@
   "zdroj": "llm"
  },
  "Sklenská": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "podle obce Sklené v Česku",
-  "zdroj": "llm"
+  "kategorie": "geografie_cz",
+  "vysvetleni": "podle Velkého sklenského rybníka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a18caa35719bd77520f"
  },
  "Skuteckého": {
   "kategorie": "osoba",
@@ -26048,9 +26096,10 @@
   "zdroj": "llm"
  },
  "V březinkách": {
-  "kategorie": "rostlina",
-  "vysvetleni": "podle břízek rostoucích v oblasti",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle lesnaté oblasti Březinky u Nebušic",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a39caa35719bd775749"
  },
  "V chatách": {
   "kategorie": "vlastnost",
@@ -27348,9 +27397,10 @@
   "zdroj": "llm"
  },
  "Podkrkonošských tkalců": {
-  "kategorie": "remeslo_profese",
-  "vysvetleni": "podle řemesla tkalcovství",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "na památku tkalců z Podkrkonoší a jejich účasti na dělnických nepokojích",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0acaa35719bd774f98"
  },
  "V dolinách": {
   "kategorie": "geografie_cz",
@@ -28349,8 +28399,10 @@
  },
  "Klostermannova": {
   "kategorie": "osoba",
-  "vysvetleni": "po osobě Klostermannovi",
-  "zdroj": "llm"
+  "vysvetleni": "Karel Klostermann, spisovatel a pedagog",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059cfcaa35719bd774509",
+  "pohlavi": "muž"
  },
  "Skorkovská": {
   "kategorie": "osoba",
@@ -28434,8 +28486,10 @@
  },
  "Kovařovicova": {
   "kategorie": "osoba",
-  "vysvetleni": "po osobě jménem Kovařovic",
-  "zdroj": "llm"
+  "vysvetleni": "Karel Kovařovic, skladatel a dirigent",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d2caa35719bd7745a4",
+  "pohlavi": "muž"
  },
  "Prokofjevova": {
   "kategorie": "osoba",
@@ -28519,8 +28573,10 @@
  },
  "Kudrnova": {
   "kategorie": "osoba",
-  "vysvetleni": "Po osobě jménem Kudrna",
-  "zdroj": "llm"
+  "vysvetleni": "Josef Kudrna, voják popravený za první světové války",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d5caa35719bd774634",
+  "pohlavi": "muž"
  },
  "Kulhánkovská": {
   "kategorie": "osoba",
@@ -29563,9 +29619,10 @@
   "zdroj": "llm"
  },
  "Nová Šárka": {
-  "kategorie": "geografie_cz",
-  "vysvetleni": "podle řeky Šárky v Praze",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle místního názvu oblasti jižně od Divoké Šárky",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059facaa35719bd774cd1"
  },
  "Nad rybníčky": {
   "kategorie": "mistni_nazev",
@@ -30168,9 +30225,10 @@
   "zdroj": "llm"
  },
  "Radúzova": {
-  "kategorie": "osoba",
-  "vysvetleni": "po osobě Radúz",
-  "zdroj": "llm"
+  "kategorie": "postava",
+  "vysvetleni": "Radúz z dramatu Julia Zeyera Radúz a Mahulena",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a11caa35719bd7750c3"
  },
  "Úlibická": {
   "kategorie": "obec_cz",
@@ -30664,8 +30722,9 @@
  },
  "Trnková": {
   "kategorie": "rostlina",
-  "vysvetleni": "podle rostliny trn",
-  "zdroj": "llm"
+  "vysvetleni": "po trnce, keři z čeledi růžovitých",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a27caa35719bd775482"
  },
  "Troilova": {
   "kategorie": "osoba",
@@ -31928,9 +31987,10 @@
   "zdroj": "llm"
  },
  "Maršovská": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "podle obce Maršov",
-  "zdroj": "llm"
+  "kategorie": "geografie_cz",
+  "vysvetleni": "podle Maršovského rybníka u Jihlavy",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059dfcaa35719bd7747ee"
  },
  "Dvořišťská": {
   "kategorie": "obec_cz",
@@ -31958,9 +32018,10 @@
   "zdroj": "llm"
  },
  "Vokřínská": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "podle obce Vokřiny",
-  "zdroj": "llm"
+  "kategorie": "geografie_cz",
+  "vysvetleni": "podle rybníka Vokřín na Mnichovohradišťsku",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a43caa35719bd775918"
  },
  "K luhu": {
   "kategorie": "geografie_cz",
@@ -32824,8 +32885,10 @@
  },
  "Jana Bílka": {
   "kategorie": "osoba",
-  "vysvetleni": "Podle Jana Bílka spisovatel",
-  "zdroj": "llm"
+  "vysvetleni": "Jan Bílek, předseda místního národního výboru",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059bccaa35719bd7741c8",
+  "pohlavi": "muž"
  },
  "K čihadlům": {
   "kategorie": "mistni_nazev",
@@ -32884,8 +32947,9 @@
  },
  "Starý lis": {
   "kategorie": "mistni_nazev",
-  "vysvetleni": "podle starého lisu na místě",
-  "zdroj": "llm"
+  "vysvetleni": "podle pomístního názvu doloženého od 19. století",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a1dcaa35719bd7752dd"
  },
  "Hájíčkova": {
   "kategorie": "osoba",
@@ -34314,8 +34378,9 @@
  },
  "Dobratická": {
   "kategorie": "obec_cz",
-  "vysvetleni": "Podle obce Dobratica",
-  "zdroj": "llm"
+  "vysvetleni": "podle obce Dobratice na severní Moravě",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059abcaa35719bd773eb0"
  },
  "Fryčovická": {
   "kategorie": "obec_cz",
@@ -34783,9 +34848,10 @@
   "zdroj": "llm"
  },
  "Hříbková": {
-  "kategorie": "rostlina",
-  "vysvetleni": "Podle hříbků, hub",
-  "zdroj": "llm"
+  "kategorie": "houba",
+  "vysvetleni": "po hřibu, podobně jako další ulice v Pitkovicích",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059b8caa35719bd77411e"
  },
  "Pod viaduktem": {
   "kategorie": "mistni_nazev",
@@ -35678,9 +35744,10 @@
   "zdroj": "llm"
  },
  "Manželů Dostálových": {
-  "kategorie": "osoba",
-  "vysvetleni": "Po manželích Dostálových",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "Václav a Terezie Dostálovi, popravení za heydrichiády",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059dfcaa35719bd7747d7"
  },
  "Kostlivého": {
   "kategorie": "osoba",
@@ -36338,9 +36405,10 @@
   "zdroj": "llm"
  },
  "Úpská": {
-  "kategorie": "obec_cz",
-  "vysvetleni": "Po obci Úpy",
-  "zdroj": "llm"
+  "kategorie": "geografie_cz",
+  "vysvetleni": "podle řeky Úpy",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a38caa35719bd77571e"
  },
  "Bělásková": {
   "kategorie": "osoba",
@@ -36503,9 +36571,10 @@
   "zdroj": "llm"
  },
  "Tichnova": {
-  "kategorie": "osoba",
-  "vysvetleni": "Podle osoby Tichno",
-  "zdroj": "llm"
+  "kategorie": "skupina",
+  "vysvetleni": "po rodu Tichnů, jehož usedlost zde stávala",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a25caa35719bd775451"
  },
  "Na Malé Šárce": {
   "kategorie": "geografie_cz",
@@ -37914,8 +37983,10 @@
  },
  "Heinemannova": {
   "kategorie": "osoba",
-  "vysvetleni": "podle osoby Heinemann",
-  "zdroj": "llm"
+  "vysvetleni": "Emanuel Heinemann, inženýr pražské kanalizace",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059b4caa35719bd77404a",
+  "pohlavi": "muž"
  },
  "Máslova": {
   "kategorie": "remeslo_profese",
@@ -37949,8 +38020,10 @@
  },
  "Petráčkova": {
   "kategorie": "osoba",
-  "vysvetleni": "podle osoby Petráček",
-  "zdroj": "llm"
+  "vysvetleni": "Jan Petráček z Vokounštejna, staroměstský radní",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a02caa35719bd774e1d",
+  "pohlavi": "muž"
  },
  "Klášterecká": {
   "kategorie": "obec_cz",
@@ -38487,8 +38560,10 @@
  },
  "Pavla Beneše": {
   "kategorie": "osoba",
-  "vysvetleni": "podle prezidenta Pavla Beneše",
-  "zdroj": "llm"
+  "vysvetleni": "Pavel Beneš, letecký konstruktér a spoluzakladatel Avie",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a01caa35719bd774de3",
+  "pohlavi": "muž"
  },
  "Rixdorfská": {
   "kategorie": "zahranici",
@@ -38512,8 +38587,9 @@
  },
  "K Zelenči": {
   "kategorie": "mistni_nazev",
-  "vysvetleni": "Směr k lokalitě Zelenč",
-  "zdroj": "llm"
+  "vysvetleni": "podle směru k sousední obci Zeleneč",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059c8caa35719bd7743d6"
  },
  "K Bílému vrchu": {
   "kategorie": "vlastnost",
@@ -38577,8 +38653,10 @@
  },
  "Honzíkova": {
   "kategorie": "osoba",
-  "vysvetleni": "Podle osoby Honzíka",
-  "zdroj": "llm"
+  "vysvetleni": "Karel Honzík, architekt Domu Radost",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059b6caa35719bd7740b9",
+  "pohlavi": "muž"
  },
  "U Hrocha": {
   "kategorie": "zvire",
@@ -39140,8 +39218,10 @@
  },
  "Strnadelova": {
   "kategorie": "osoba",
-  "vysvetleni": "Po Františku Strnadelovi",
-  "zdroj": "llm"
+  "vysvetleni": "Antonín Strnadel, malíř a ilustrátor. Ulice nevznikla.",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a1ecaa35719bd775308",
+  "pohlavi": "muž"
  },
  "Včeličkova": {
   "kategorie": "osoba",
@@ -39435,8 +39515,10 @@
  },
  "Ferbasové": {
   "kategorie": "osoba",
-  "vysvetleni": "Po osobě Ferbas",
-  "zdroj": "llm"
+  "vysvetleni": "Věra Ferbasová, filmová herečka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059b0caa35719bd773f90",
+  "pohlavi": "žena"
  },
  "Novotného": {
   "kategorie": "osoba",
@@ -39554,9 +39636,10 @@
   "zdroj": "llm"
  },
  "Třešňovka": {
-  "kategorie": "rostlina",
-  "vysvetleni": "podle třešně stromů",
-  "zdroj": "llm"
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle staršího pomístního názvu Třešňovka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67b31198a70a66279674fcf6"
  },
  "U Koupaliště": {
   "kategorie": "mistni_nazev",
@@ -40295,12 +40378,68 @@
   "kategorie": "osoba",
   "vysvetleni": "Břevnov, po skladateli Janu Hugu Voříškovi",
   "zdroj": "revize",
-  "odkaz": "https://dspace.cuni.cz/handle/20.500.11956/51596"
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a44caa35719bd775928",
+  "pohlavi": "muž"
  },
  "Q107295398": {
   "kategorie": "nezarazeno",
   "vysvetleni": "Praha-Lipence, původ názvu zatím neověřený",
   "zdroj": "revize",
   "odkaz": "https://www.praha-lipence.cz/modules/file_storage/download.php?file=3408c794%7C1226"
+ },
+ "Na ostrůvku": {
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle bývalého ostrůvku v Botiči",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059ebcaa35719bd774a15"
+ },
+ "K Šafránce": {
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle bývalé vinice Šafránka, k níž ulice vede",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059c6caa35719bd774384"
+ },
+ "Kropáčkova": {
+  "kategorie": "osoba",
+  "vysvetleni": "Pavel Kropáček, účastník odboje, zemřel v Osvětimi",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059d4caa35719bd7745f0",
+  "pohlavi": "muž"
+ },
+ "Listopadová": {
+  "kategorie": "udalost_datum",
+  "vysvetleni": "připomíná listopadové události roku 1989",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059dacaa35719bd774711"
+ },
+ "Na Konvářce": {
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle usedlosti a někdejší vinice Konvářka",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059e9caa35719bd7749b1"
+ },
+ "Pod vodojemem": {
+  "kategorie": "mistni_nazev",
+  "vysvetleni": "podle polohy pod chodovským vodojemem",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a09caa35719bd774f6a"
+ },
+ "Častavina": {
+  "kategorie": "postava",
+  "vysvetleni": "Častava, postava z pověsti o dívčí válce",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059a6caa35719bd773de8"
+ },
+ "Na Neklance": {
+  "kategorie": "postava",
+  "vysvetleni": "odvozeno od Neklanovy, pojmenované po bájném knížeti Neklanovi",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=676059ebcaa35719bd774a06"
+ },
+ "Zapadlá": {
+  "kategorie": "vlastnost",
+  "vysvetleni": "při pojmenování ležela na okraji zástavby",
+  "zdroj": "revize",
+  "odkaz": "https://prazskyulicnik.cz/detail?id=67605a4acaa35719bd775a65"
  }
 }

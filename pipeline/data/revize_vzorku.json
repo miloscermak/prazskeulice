@@ -1,0 +1,807 @@
+{
+ "datum": "2026-11-29",
+ "seed": 20261129,
+ "vyber": "100 náhodných záznamů s klasifikací modelu před revizí, výběr z QID seřazených jako text",
+ "vysledky": [
+  {
+   "qid": "Q125531689",
+   "nazev": "U Doliny",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "po přírodní formaci dolina",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=679e222ab5d8287f239f6dd9"
+  },
+  {
+   "qid": "Q45387606",
+   "nazev": "Drahotická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Podle obce Drahotice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059adcaa35719bd773f06"
+  },
+  {
+   "qid": "Q45532767",
+   "nazev": "Sladovnická",
+   "kategorie_modelu": "remeslo_profese",
+   "vysvetleni_modelu": "podle sladovny, řemesla",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a18caa35719bd77521f"
+  },
+  {
+   "qid": "Q43398587",
+   "nazev": "Teplárenská",
+   "kategorie_modelu": "remeslo_profese",
+   "vysvetleni_modelu": "po teplárně, výrobě tepla",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a24caa35719bd775437"
+  },
+  {
+   "qid": "Q43388772",
+   "nazev": "Litevská",
+   "kategorie_modelu": "zahranici",
+   "vysvetleni_modelu": "podle Litvy",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059dacaa35719bd77471b"
+  },
+  {
+   "qid": "Q43051749",
+   "nazev": "Klimentská",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Podle svatého Klimenta",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059cfcaa35719bd7744fc"
+  },
+  {
+   "qid": "Q45383595",
+   "nazev": "Jihočeská",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "podle Jihočeského kraje",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059bfcaa35719bd774235"
+  },
+  {
+   "qid": "Q43398970",
+   "nazev": "U Hvězdy",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "místní název, hvězdárna nebo znak",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a2ccaa35719bd775547"
+  },
+  {
+   "qid": "Q45596670",
+   "nazev": "Habartovská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "podle obce Habartov",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b2caa35719bd774001"
+  },
+  {
+   "qid": "Q46091910",
+   "nazev": "Harmonická",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "Podle hudebního pojmu harmonie",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b3caa35719bd774029"
+  },
+  {
+   "qid": "Q46424433",
+   "nazev": "Strnadelova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Po Františku Strnadelovi",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a1ecaa35719bd775308"
+  },
+  {
+   "qid": "Q43388794",
+   "nazev": "Loretánská",
+   "kategorie_modelu": "svaty_cirkev",
+   "vysvetleni_modelu": "Podle Loret, poutního místa",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059dbcaa35719bd77473f"
+  },
+  {
+   "qid": "Q43389287",
+   "nazev": "Na Podkovce",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "místní název části Prahy",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059eccaa35719bd774a3e"
+  },
+  {
+   "qid": "Q45479681",
+   "nazev": "Za hřbitovem",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "poloha za hřbitovem",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a47caa35719bd7759cb"
+  },
+  {
+   "qid": "Q130224070",
+   "nazev": "Žonglérů",
+   "kategorie_modelu": "remeslo_profese",
+   "vysvetleni_modelu": "po žonglérech, pouličních artistech",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67a88c4cb5d8287f239f6e0e"
+  },
+  {
+   "qid": "Q43386850",
+   "nazev": "Divoká Šárka",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Přírodní rezervace v Praze",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059aacaa35719bd773e88"
+  },
+  {
+   "qid": "Q45408048",
+   "nazev": "Pod Kesnerkou",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "po lokalitě Kesnerka",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a06caa35719bd774ed2"
+  },
+  {
+   "qid": "Q43388470",
+   "nazev": "Krahulčí",
+   "kategorie_modelu": "zvire",
+   "vysvetleni_modelu": "od ptáka krahujce",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059d3caa35719bd7745b9"
+  },
+  {
+   "qid": "Q43386220",
+   "nazev": "5. května",
+   "kategorie_modelu": "udalost_datum",
+   "vysvetleni_modelu": "Osvobození Prahy 1945",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=6760599acaa35719bd773bc4"
+  },
+  {
+   "qid": "Q43395224",
+   "nazev": "Pod altánem",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle stavby altánu",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a04caa35719bd774e80"
+  },
+  {
+   "qid": "Q43400693",
+   "nazev": "Řipská",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "Po hoře Říp",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a15caa35719bd775191"
+  },
+  {
+   "qid": "Q45416962",
+   "nazev": "Únětická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "podle obce Únětice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a38caa35719bd775715"
+  },
+  {
+   "qid": "Q45414412",
+   "nazev": "Trnková",
+   "kategorie_modelu": "rostlina",
+   "vysvetleni_modelu": "podle rostliny trn",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a27caa35719bd775482"
+  },
+  {
+   "qid": "Q43386984",
+   "nazev": "Ejpovická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po obci Ejpovice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059afcaa35719bd773f61"
+  },
+  {
+   "qid": "Q46200012",
+   "nazev": "Heinemannova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "podle osoby Heinemann",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b4caa35719bd77404a"
+  },
+  {
+   "qid": "Q45496962",
+   "nazev": "U čističky",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "poloha u čističky",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a2bcaa35719bd775500"
+  },
+  {
+   "qid": "Q45387633",
+   "nazev": "Prachatická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po obci Prachatice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0ccaa35719bd774ff8"
+  },
+  {
+   "qid": "Q45465199",
+   "nazev": "Meliorační",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "podle melioračních prací",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059e1caa35719bd77482d"
+  },
+  {
+   "qid": "Q110865636",
+   "nazev": "Třešňovka",
+   "kategorie_modelu": "rostlina",
+   "vysvetleni_modelu": "podle třešně stromů",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67b31198a70a66279674fcf6"
+  },
+  {
+   "qid": "Q45467405",
+   "nazev": "Pod spravedlností",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "abstraktní pojetí, spravedlnost",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a08caa35719bd774f30"
+  },
+  {
+   "qid": "Q45423074",
+   "nazev": "Maršovská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "podle obce Maršov",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059dfcaa35719bd7747ee"
+  },
+  {
+   "qid": "Q45473194",
+   "nazev": "Nad dvorem",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "nad dvorem, místní orientační bod",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059f2caa35719bd774b3e"
+  },
+  {
+   "qid": "Q46187704",
+   "nazev": "Rižská",
+   "kategorie_modelu": "zahranici",
+   "vysvetleni_modelu": "Podle Rigy, hlavního města Lotyšska",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a12caa35719bd7750fd"
+  },
+  {
+   "qid": "Q43052431",
+   "nazev": "Žitná",
+   "kategorie_modelu": "rostlina",
+   "vysvetleni_modelu": "Žito, obilnina",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a4ecaa35719bd775b0e"
+  },
+  {
+   "qid": "Q43395615",
+   "nazev": "Pod Hrachovkou",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Podle místního názvu Hrachovka",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a05caa35719bd774ebb"
+  },
+  {
+   "qid": "Q45457984",
+   "nazev": "Ve vilkách",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "místní název, směr k vilkám",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a3fcaa35719bd775868"
+  },
+  {
+   "qid": "Q45389714",
+   "nazev": "Hořická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po obci Hořice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b7caa35719bd7740db"
+  },
+  {
+   "qid": "Q110866102",
+   "nazev": "Nad Mejtem",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle místního názvu Mejt",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=677d1e8eb5a27b7bd3b635eb"
+  },
+  {
+   "qid": "Q43394945",
+   "nazev": "Platnéřská",
+   "kategorie_modelu": "remeslo_profese",
+   "vysvetleni_modelu": "po platnéřství, práci s plechem",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a03caa35719bd774e5e"
+  },
+  {
+   "qid": "Q45409650",
+   "nazev": "Přeťatá",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "podle vlastnosti ulice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0fcaa35719bd775068"
+  },
+  {
+   "qid": "Q45576754",
+   "nazev": "Rozdělovská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Podle obce Rozdělov",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a13caa35719bd775136"
+  },
+  {
+   "qid": "Q45259202",
+   "nazev": "náměstí Pod Emauzy",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "pod klášterem Emauzy",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059f7caa35719bd774c49"
+  },
+  {
+   "qid": "Q43386340",
+   "nazev": "Bacháčkova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Po osobě Bacháčkovi",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=6760599ccaa35719bd773c30"
+  },
+  {
+   "qid": "Q125531641",
+   "nazev": "Vraní",
+   "kategorie_modelu": "zvire",
+   "vysvetleni_modelu": "po ptáku vranovi",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=679cfd5cb5d8287f239f6dd0"
+  },
+  {
+   "qid": "Q45423144",
+   "nazev": "Vokřínská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "podle obce Vokřiny",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a43caa35719bd775918"
+  },
+  {
+   "qid": "Q45389128",
+   "nazev": "Kudrnova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Po osobě jménem Kudrna",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059d5caa35719bd774634"
+  },
+  {
+   "qid": "Q45411466",
+   "nazev": "Severovýchodní III",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "Podle směru severovýchod",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67cfff4858927af9af43a2f9"
+  },
+  {
+   "qid": "Q104773347",
+   "nazev": "Ferbasové",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Po osobě Ferbas",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b0caa35719bd773f90"
+  },
+  {
+   "qid": "Q45409549",
+   "nazev": "Přechodní",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "podle charakteru ulice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0fcaa35719bd77505d"
+  },
+  {
+   "qid": "Q45509827",
+   "nazev": "Ke mlýnku",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "místní objekt - mlýn",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059cccaa35719bd774489"
+  },
+  {
+   "qid": "Q45420622",
+   "nazev": "Na rynku",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Místní název, bývalý trh",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059edcaa35719bd774a70"
+  },
+  {
+   "qid": "Q43397948",
+   "nazev": "Středohorská",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "Po Středohoří, horské oblasti",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a1ecaa35719bd77531b"
+  },
+  {
+   "qid": "Q45423655",
+   "nazev": "Jaroměřská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Podle města Jaroměř",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059bdcaa35719bd7741f2"
+  },
+  {
+   "qid": "Q12041592",
+   "nazev": "Náměstí Kinských",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Po šlechtické rodině Kinských",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059f7caa35719bd774c38"
+  },
+  {
+   "qid": "Q45450457",
+   "nazev": "Starý lis",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle starého lisu na místě",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a1dcaa35719bd7752dd"
+  },
+  {
+   "qid": "Q43389631",
+   "nazev": "Nad Závěrkou",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "podle toku Závěrka",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059f6caa35719bd774c09"
+  },
+  {
+   "qid": "Q46205601",
+   "nazev": "Petráčkova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "podle osoby Petráček",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a02caa35719bd774e1d"
+  },
+  {
+   "qid": "Q46363815",
+   "nazev": "Honzíkova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Podle osoby Honzíka",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b6caa35719bd7740b9"
+  },
+  {
+   "qid": "Q45432118",
+   "nazev": "U pumpy",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle pumpy, čerpací zařízení",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a32caa35719bd77561d"
+  },
+  {
+   "qid": "Q3503481",
+   "nazev": "Loretánské náměstí",
+   "kategorie_modelu": "svaty_cirkev",
+   "vysvetleni_modelu": "Podle Loret svatyně",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059dbcaa35719bd774740"
+  },
+  {
+   "qid": "Q45613556",
+   "nazev": "Čeperská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po obci Čeperov",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059a7caa35719bd773e00"
+  },
+  {
+   "qid": "Q43399723",
+   "nazev": "Ve vrších",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Popis lokality - ve vrších",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a3fcaa35719bd77586d"
+  },
+  {
+   "qid": "Q45406542",
+   "nazev": "Nová Šárka",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "podle řeky Šárky v Praze",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059facaa35719bd774cd1"
+  },
+  {
+   "qid": "Q45388750",
+   "nazev": "Kovařovicova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "po osobě jménem Kovařovic",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059d2caa35719bd7745a4"
+  },
+  {
+   "qid": "Q43389698",
+   "nazev": "Nedvězská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "podle obce Nedvěž",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059f9caa35719bd774c83"
+  },
+  {
+   "qid": "Q45446487",
+   "nazev": "Jana Bílka",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Podle Jana Bílka spisovatel",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059bccaa35719bd7741c8"
+  },
+  {
+   "qid": "Q45446196",
+   "nazev": "Mračnická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po obci Mračnice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059e4caa35719bd7748e1"
+  },
+  {
+   "qid": "Q21874653",
+   "nazev": "Roztylské náměstí",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Podle Roztylu - části Prahy",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a13caa35719bd77513f"
+  },
+  {
+   "qid": "Q125531700",
+   "nazev": "alej Česko-turecké spolupráce",
+   "kategorie_modelu": "zahranici",
+   "vysvetleni_modelu": "Mezinárodní vztahy a spolupráce",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=679e3829b5d8287f239f6de1"
+  },
+  {
+   "qid": "Q46337629",
+   "nazev": "K Zelenči",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Směr k lokalitě Zelenč",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059c8caa35719bd7743d6"
+  },
+  {
+   "qid": "Q45412130",
+   "nazev": "Labská",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "Po řece Labi",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059d7caa35719bd774675"
+  },
+  {
+   "qid": "Q46320453",
+   "nazev": "Do podkovy",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "podle tvaru podkovy",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059aacaa35719bd773e9f"
+  },
+  {
+   "qid": "Q43388791",
+   "nazev": "Londýnská",
+   "kategorie_modelu": "zahranici",
+   "vysvetleni_modelu": "podle Londýna",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059dbcaa35719bd77473b"
+  },
+  {
+   "qid": "Q46042488",
+   "nazev": "Pod Bahnivkou",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Podle místního objektu",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a04caa35719bd774e85"
+  },
+  {
+   "qid": "Q45388371",
+   "nazev": "Klostermannova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "po osobě Klostermannovi",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059cfcaa35719bd774509"
+  },
+  {
+   "qid": "Q43399430",
+   "nazev": "V březinkách",
+   "kategorie_modelu": "rostlina",
+   "vysvetleni_modelu": "podle břízek rostoucích v oblasti",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a39caa35719bd775749"
+  },
+  {
+   "qid": "Q45423722",
+   "nazev": "U zahradnictví",
+   "kategorie_modelu": "remeslo_profese",
+   "vysvetleni_modelu": "u zahradnictví",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a37caa35719bd7756e0"
+  },
+  {
+   "qid": "Q45516896",
+   "nazev": "Dobratická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Podle obce Dobratica",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059abcaa35719bd773eb0"
+  },
+  {
+   "qid": "Q46086870",
+   "nazev": "Županovická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Podle obce Županovice",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a4fcaa35719bd775b1e"
+  },
+  {
+   "qid": "Q43387083",
+   "nazev": "Hekrova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "po osobě Hekrovi",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b4caa35719bd774051"
+  },
+  {
+   "qid": "Q45977662",
+   "nazev": "Tichnova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Podle osoby Tichno",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a25caa35719bd775451"
+  },
+  {
+   "qid": "Q45383650",
+   "nazev": "Podkrkonošských tkalců",
+   "kategorie_modelu": "remeslo_profese",
+   "vysvetleni_modelu": "podle řemesla tkalcovství",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a0acaa35719bd774f98"
+  },
+  {
+   "qid": "Q45611378",
+   "nazev": "Úpská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po obci Úpy",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a38caa35719bd77571e"
+  },
+  {
+   "qid": "Q43397137",
+   "nazev": "Sklenská",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "podle obce Sklené v Česku",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a18caa35719bd77520f"
+  },
+  {
+   "qid": "Q43397167",
+   "nazev": "Slovenská",
+   "kategorie_modelu": "zahranici",
+   "vysvetleni_modelu": "Podle Slovenska",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a19caa35719bd775244"
+  },
+  {
+   "qid": "Q43397102",
+   "nazev": "Sekorova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "po osobě jménem Sekor",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a16caa35719bd7751cb"
+  },
+  {
+   "qid": "Q45607164",
+   "nazev": "U pramene",
+   "kategorie_modelu": "geografie_cz",
+   "vysvetleni_modelu": "Podle přírodního pramene",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a32caa35719bd77560b"
+  },
+  {
+   "qid": "Q11830115",
+   "nazev": "Druhé nádvoří Pražského hradu",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Druhé nádvoří Pražského hradu",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b8caa35719bd7740f4"
+  },
+  {
+   "qid": "Q45533710",
+   "nazev": "Za Šmatlíkem",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "po místním názvu Šmatlík",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a49caa35719bd775a1f"
+  },
+  {
+   "qid": "Q43052167",
+   "nazev": "Opatovická",
+   "kategorie_modelu": "obec_cz",
+   "vysvetleni_modelu": "Po Opatovicích, české obci",
+   "vysledek": "hranice",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059fdcaa35719bd774d52"
+  },
+  {
+   "qid": "Q43396936",
+   "nazev": "Rožmberská",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "po rodině Rožmberků",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a14caa35719bd775147"
+  },
+  {
+   "qid": "Q45602152",
+   "nazev": "Perlitová",
+   "kategorie_modelu": "ostatni",
+   "vysvetleni_modelu": "Po minerálu perlit",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a01caa35719bd774e04"
+  },
+  {
+   "qid": "Q43399322",
+   "nazev": "U Zvonařky",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle místního názvu Zvonařka",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a37caa35719bd7756f7"
+  },
+  {
+   "qid": "Q45438725",
+   "nazev": "Bertrámová",
+   "kategorie_modelu": "rostlina",
+   "vysvetleni_modelu": "podle rostliny bertrám",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=6760599ecaa35719bd773c98"
+  },
+  {
+   "qid": "Q43388227",
+   "nazev": "Ke znaku",
+   "kategorie_modelu": "vlastnost",
+   "vysvetleni_modelu": "Směr k místnímu znaku",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059cdcaa35719bd7744be"
+  },
+  {
+   "qid": "Q43389598",
+   "nazev": "Nad Strakovkou",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle místního názvu Strakovka",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059f5caa35719bd774bd0"
+  },
+  {
+   "qid": "Q12060183",
+   "nazev": "Týnská",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "Po Chrámě Matky Boží před Týnem",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=67605a2acaa35719bd7754da"
+  },
+  {
+   "qid": "Q45421362",
+   "nazev": "Kristiánova",
+   "kategorie_modelu": "osoba",
+   "vysvetleni_modelu": "Po osobě Kristián",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059d4caa35719bd7745e2"
+  },
+  {
+   "qid": "Q45402589",
+   "nazev": "Na Kačerově",
+   "kategorie_modelu": "mistni_nazev",
+   "vysvetleni_modelu": "podle místního názvu Kačerov",
+   "vysledek": "shoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059e8caa35719bd77499a"
+  },
+  {
+   "qid": "Q45539562",
+   "nazev": "Hříbková",
+   "kategorie_modelu": "rostlina",
+   "vysvetleni_modelu": "Podle hříbků, hub",
+   "vysledek": "neshoda",
+   "odkaz": "https://prazskyulicnik.cz/detail?id=676059b8caa35719bd77411e"
+  }
+ ]
+}
