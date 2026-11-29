@@ -87,7 +87,8 @@ def main() -> None:
     jmena = {}
     for u in ulice:
         puvod = street_value(klasifikace, u, {})
-        if puvod.get("kategorie") != "osoba" or u.get("pohlavi") or street_value(hotovo, u):
+        if (puvod.get("kategorie") != "osoba" or u.get("pohlavi")
+                or puvod.get("pohlavi") or street_value(hotovo, u)):
             continue
         klic = u["qid"] if u["qid"] in klasifikace else u["nazev"]
         jmena[klic] = (u["nazev"], puvod.get("vysvetleni", ""))

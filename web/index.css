@@ -52,7 +52,6 @@ section{margin-top:84px}
 }
 .search-box input:focus{outline:3px solid var(--blue);outline-offset:2px}
 #vysledky{margin-top:18px;display:flex;flex-direction:column;gap:10px}
-.hit{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hit .sign{font-size:16px;font-weight:500;padding:.35em .8em;max-width:100%;overflow-wrap:anywhere}
 .search-hint,.hit .meta{font-size:14.5px;color:#5b5449}
 .hit .kat{font-family:var(--mono);font-size:12.5px;background:#26221c;color:var(--plaster);padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
@@ -87,3 +86,26 @@ footer{margin-top:100px;padding-top:24px;border-top:1px solid var(--line);font-s
 .inspiruj-logo{display:inline-flex;align-items:center;font-weight:500;font-size:22px;letter-spacing:-.025em}
 .inspiruj-logo svg{margin:0 3px;flex:none;fill:#C67700}
 .inspiruj-text{display:block;margin-top:10px;font-size:15px}
+
+.hero-nav{display:flex;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin-top:24px;font-size:15px}
+.hero-nav a,.source-method a,.hit-sources a,.data-sources a{text-underline-offset:3px}
+
+.search-box{display:flex;gap:10px;flex-wrap:wrap}
+.search-box input{flex:1 1 280px;min-width:0}
+.action-button{
+  font:inherit;font-weight:600;color:var(--blue);background:var(--paper);
+  border:2px solid var(--blue);border-radius:6px;padding:10px 14px;cursor:pointer;
+}
+.action-button:hover{color:var(--paper);background:var(--blue)}
+.action-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.hit{display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px}
+.hit-head,.hit-sources{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0}
+.hit-sources{font-size:13px}
+.source-label{font-weight:600;color:#5b5449}
+.gender-method{max-width:700px;margin-top:12px;font-size:14px;color:#5b5449}
+.gender-method summary{cursor:pointer;color:var(--blue);width:fit-content}
+.gender-method ul{padding-left:1.3em;margin-top:8px}
+.data-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:20px}
+.data-sources a{display:inline-block;margin-top:8px;font-size:14px}
+.source-method{margin-top:12px;font-size:14px;color:#5b5449}

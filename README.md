@@ -1,51 +1,62 @@
 # Pražské ulice v číslech
 
-Statistiky o názvech pražských ulic a náměstí, vyhledávání jejich původu
-a kvíz. Web pracuje se staženým souborem 8 064 záznamů z Wikidat.
+Volnočasový web o názvech pražských ulic a prostranství. Ukazuje jejich
+původ, propojuje vybrané cedule s českou Wikipedií a má kvíz.
 
-## Spuštění webu
+## Spuštění
 
-Otevři `web/index.html` v prohlížeči. Data už jsou v repozitáři.
-Web běží i z disku. Netlify publikuje složku `web/` přímo.
+Otevři `web/index.html` v prohlížeči. Připravená data jsou součástí
+repozitáře a fungují i z disku. Netlify publikuje složku `web/` přímo.
 
-## Přegenerování webových dat
+```bash
+python3 pipeline/03_sestav_data.py
+```
 
-Ze složky projektu spusť `python3 pipeline/03_sestav_data.py`.
-Skript vytvoří `web/data.js` z uložených JSON souborů.
-K tomuto kroku stačí Python 3.10 nebo novější.
+Tím přegeneruješ `web/data.js` z uložených souborů. Stačí Python 3.10
+nebo novější.
 
-## Aktualizace zdrojových dat
+## Zdroje a metodika
 
-Spusť z kořene projektu. Kroky 02 a 04 používají OpenRouter, pokud ještě
-zbývají názvy k doplnění. Před jejich spuštěním v takovém případě nastav
-`OPENROUTER_API_KEY` v prostředí.
+- **Wikidata** dodávají výchozí seznam, vazbu „pojmenováno po“ (P138),
+  údaje o osobách a odkazy do české Wikipedie.
+- **Pražský uličník** slouží k ověření původu. Vyhledávač označuje odhady
+  jazykového modelu a zobrazuje odkazy u doložených názvů.
+  [Pražský uličník](https://prazskyulicnik.cz/)
+- **RÚIAN** slouží k porovnání oficiálních názvů podle kódů. Soubor obsahuje
+  kódy a názvy z výpisu ČÚZK k 30. září 2026. Ostatní části archivu se
+  neukládají. [Výpis ČÚZK](https://services.cuzk.gov.cz/vfr/202609/)
+  · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Poměr mužů a žen počítáme z názvů se shodou v RÚIAN, kde Wikidata
+nebo ruční revize doložily jednu konkrétní osobu a údaj o jejím pohlaví.
+Odhady, chybějící údaje a vyřazené záznamy uvádíme v metodice u grafu.
+
+Ruční kontrola náhodného vzorku 100 modelových odpovědí je v
+`pipeline/data/revize_vzorku.json`. Výsledky hodnotí shodu kategorie i
+vysvětlení s citovaným heslem. Výběr vychází z dat před revizí a je v něm
+uvedený výchozí commit a seed.
+
+## Kontrola a aktualizace dat
+
+```bash
+python3 pipeline/05_porovnej_ruian.py --vystup rozdily.json
+```
+
+Výpis uvádí rozdíly v názvech, chybějící a sporné kódy a případné duplicity.
+Nový měsíční archiv VFR lze načíst parametry `--archiv cesta.zip` a
+`--zdroj https://…`. Použij soubor `OB_554782_UKSH` pro Prahu.
+
+Pro obnovení Wikidat vytvoř virtuální prostředí a nainstaluj `requests`.
+Krok 02 používá OpenRouter jen pro nezařazené názvy. Pokud takové zůstanou,
+nastav předem `OPENROUTER_API_KEY`. Krok 04 je volitelný a jeho odhady
+nevstupují do hlavního poměru mužů a žen.
 
 ```bash
 python3 -m venv pipeline/.venv
 source pipeline/.venv/bin/activate
 python -m pip install -r pipeline/requirements.txt
-
 python pipeline/01_stahni_wikidata.py
+python pipeline/06_over_wikidata.py
 python pipeline/02_klasifikuj_llm.py
-python pipeline/04_pohlavi.py
 python pipeline/03_sestav_data.py
 ```
-
-- **01** stáhne z Wikidat názvy ulic a náměstí a údaje o tom, po kom nebo
-  po čem se jmenují (P138). U více možností uchová jejich identifikátory.
-- **02** přiřadí kategorii. Při opakovaném spuštění použije uložené odpovědi
-  a ruční opravy. Další dávka jde do modelu jen pro dosud nezařazené názvy.
-- **04** doplní pohlaví tam, kde v kategorii „osobnosti“ chybí. Nejprve
-  zkusí jazyková pravidla, u zbytku použije model. Ukládá i výsledek „nejasné“.
-- **03** sestaví statistiky a vyhledávací data. Chybějící klasifikace mají
-  vlastní položku „nezařazeno“. Podíly mužů a žen se počítají z ulic, kde
-  je v datech jedno z těchto dvou pohlaví.
-
-## Jak číst výsledky
-
-Stažené položky zachycují stav Wikidat v době sběru. Mohou obsahovat
-duplicitní a historické názvy i další prostranství. Původ názvu je u řady
-ulic odhadem modelu. Ručně opravené záznamy mají v `klasifikace.json`
-pole `zdroj: revize` a odkaz. Stejnojmenné ulice může ruční revize rozlišit
-podle identifikátoru Wikidat. Pro dohledání jednotlivých názvů a jejich
-historie slouží [Pražský uličník](https://prazskyulicnik.cz/).

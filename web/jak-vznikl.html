@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jak vznikl web Pražské ulice v číslech</title>
-<meta name="description" content="Technický postup: Wikidata, LLM klasifikace a statický web. Jak vznikl web Pražské ulice v číslech s pomocí Claude Code.">
+<meta name="description" content="Volnočasový projekt o pražských ulicích. Jak jsme propojili Wikidata, Wikipedii, RÚIAN a jazykový model.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,76 +16,57 @@
 
 <header>
   <h1 class="sign hero-sign"><small>Ze zákulisí</small>Jak vznikl<br>tento web</h1>
-  <p class="sub">Technický postup krok za krokem: od jednoho promptu přes Wikidata
-  a jazykový model až po statický web. Vše s pomocí Claude Code.</p>
+  <p class="sub">Volnočasový pokus o to, co se dá zjistit z pražských uličních cedulí.
+  Začalo to jedním promptem a skončilo ruční kontrolou původu stovky názvů.</p>
 </header>
 
-<h2>Zadání</h2>
-<p>Výchozí prompt pro Claude:</p>
-<blockquote>Projekt: v Praze je cca 7800 ulic. chtěl bych udělat hezký web, který
-udělá statistiky a funfakty na základě jejich názvů. Kolik ulic je pojmenovaných
-po lidech? kolik po zvířatech? kolik má geografické názvy? atd.
-napadá tě k tomu něco?</blockquote>
+<h2>Ze zvědavosti</h2>
+<p>Chtěl jsem vědět, po kom se jmenují pražské ulice. A taky kolik jich začíná
+na „Pod“. Claude Code mi pomohl napsat skripty, web a kvíz. Pak mi model tvrdil,
+že Čirůvková je po panu Čirůvovi. Ukázalo se, že umí napsat web i vymyslet člověka.</p>
+<details class="original-prompt">
+  <summary>Původní prompt</summary>
+  <blockquote>Projekt: v Praze je cca 7800 ulic. chtěl bych udělat hezký web, který
+  udělá statistiky a funfakty na základě jejich názvů. Kolik ulic je pojmenovaných
+  po lidech? kolik po zvířatech? kolik má geografické názvy? atd.
+  napadá tě k tomu něco?</blockquote>
+</details>
 
-<h2>Architektura</h2>
-<p>Skripty stáhnou zdrojová data, doplní původ názvů a spočítají statistiky.
-Výsledek v <code>data.js</code> zobrazí statický web, který funguje i z disku.</p>
+<h2>Od cedule k Wikipedii</h2>
+<p>Začali jsme ve Wikidatech, sesterském projektu Wikipedie. Položka ulice
+může mít údaj <strong>P138</strong>, tedy „pojmenováno po“. Když ten odkaz
+vede na člověka, můžeme z jeho položky načíst třeba povolání nebo údaj o pohlaví.
+Odtud vede i odkaz na českou Wikipedii, pokud má dotyčný článek.
+<a href="https://www.wikidata.org/wiki/Wikidata:Introduction">Jak fungují Wikidata</a></p>
+<p>Ve vyhledávači je u původu vidět, odkud se vzal. Ulice Pavla Beneše vede
+k heslu Pražského uličníku a odtud se dá pokračovat k životopisu leteckého
+konstruktéra na Wikipedii. Jméno začíná na ceduli a končí u historie Avie.
+<a href="index.html#sec-hledani">Vyzkoušet vyhledávač</a></p>
 
-<h2>Fáze 1: Wikidata (strukturovaná data zadarmo)</h2>
-<p>Výchozí dotaz ve Wikidatech hledal položky typu ulice a náměstí ležící
-v Praze. Ve staženém souboru bylo <strong>8 066 záznamů</strong>.</p>
-<p>Klíčová je vlastnost <strong>P138 („pojmenováno po“)</strong>: měla ji
-vyplněnou 3 830 ulic. Pokud P138 odkazuje na člověka, dotaz rovnou přibral
-pohlaví (P21), profese (P106), roky narození a úmrtí a občanství. Tím bylo
-1 155 ulic klasifikováno jako „po osobě“ bez jediného dotazu na LLM.</p>
+<h2>Kde si model domýšlel</h2>
+<p>U názvů, kde strukturovaná vazba chyběla, navrhl kategorii a vysvětlení
+Claude Haiku přes OpenRouter. V listopadu 2026 jsme z těchto odpovědí náhodně
+vybrali sto a porovnali je s hesly Pražského uličníku. U 59 podstata seděla,
+32 mělo věcnou chybu v kategorii nebo vysvětlení a u devíti šlo o neostrou
+hranici kategorií. V jednom z nejlepších omylů zaměnil model obec Krahulčí
+za krahujce. <a href="https://prazskyulicnik.cz/detail?id=676059d3caa35719bd7745b9">Heslo Krahulčí</a></p>
 
-<h2>Fáze 2: LLM doklasifikace zbytku</h2>
-<p>Ke klasifikaci zůstalo 6 911 záznamů. Claude Haiku přes OpenRouter
-přiřazoval názvy v dávkách po 25 do 12 kategorií (osoba, česká obec, zahraničí, rostlina, zvíře,
-řemeslo, pomístní název, vlastnost atd.). Skript ukládá průběh po každé dávce,
-takže jde kdykoli přerušit a navázat. Náklady: jednotky korun, běh cca
-30 minut.</p>
-<p><a href="https://prazskyulicnik.cz/clanky/puvody-nazvu-a-jech-cetnost">Pražský uličník</a>
-řadí 29 % pražských názvů k historicky doloženým osobám. V našem prvním vydání
-vyšlo 27,7 % v širší kategorii „osobnosti“, kam spadají i některé bájné postavy
-a skupiny. Ruční kontrola později odhalila, že model u několika ulic
-pojmenovaných po houbách uváděl smyšlené osoby.</p>
+<h2>Co jsme vlastně počítali</h2>
+<p>Kódy z Wikidat jsme srovnali s pražským výpisem RÚIAN k 30. září 2026.
+Našli jsme 8 019 shod. U 16 položek byl stejný kód a rozdílný název
+po odhlédnutí od velkých písmen a mezer. Tyto rozdíly zahrnují i zkratky.
+<a href="https://services.cuzk.gov.cz/vfr/202609/">Stavový výpis ČÚZK</a> ·
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Poměr mužů a žen ukazujeme u názvů se shodným kódem a názvem v RÚIAN,
+kde je doložená vazba na jednu osobu i údaj o jejím pohlaví. Rodiny a skupiny,
+bájné i literární postavy mají své kategorie, pokud jsme je takto určili.
+<a href="index.html#sec-gender">Výsledek a podrobnosti</a></p>
 
-<h2>Fáze 3: Doplnění pohlaví</h2>
-<p>Wikidata znala pohlaví jen u poloviny osob. U zbylých 1 055 zafungovala
-nejdřív gramatická heuristika: ulice po ženách mají genitiv (Milady Horákové,
-koncovka -ové), po mužích přivlastňovací tvar (-ova) nebo genitiv mužských
-jmen. Heuristika vyřešila 748 případů (71 %), LLM dalších 191,
-u 115 záznamů včetně náměstí Curieových zůstalo „neznámé“.</p>
-<p>První vydání počítalo 1 960 ulic po mužích a 160 po ženách.
-Výsledky po revizi jsou <a href="index.html#sec-gender">v aktuálním přehledu</a>.</p>
-
-<h2>Fáze 4: Web</h2>
-<p>Statický web používá HTML, CSS a JavaScript. Data se načítají ze souboru
-<code>data.js</code>. Vizuál stojí na jediném
-motivu: pražské smaltované cedule, červené pro názvy, modré pro čísla.
-Vyhledávač prochází celý stažený soubor. U zařazených názvů ukazuje
-kategorii a dostupné vysvětlení původu.</p>
-
-<h2>Fáze 5: Kvíz</h2>
-<p>Interaktivní hra „skutečná, nebo vymyšlená pražská ulice?“. Claude
-předgeneroval 55 falešných názvů napodobujících reálné pražské vzory
-(Za Flusárnou, Rorýsí, U Vodníkovy tůně) a uložil je přímo do JavaScriptu.
-Web při načtení vyřadí vymyšlené názvy, které se shodují s některým názvem
-ve staženém souboru. U skutečných ulic kvíz
-po odpovědi zobrazí kategorii a původ názvu, hra tedy zároveň slouží jako
-nenápadná prohlídka datasetu. Vše běží na straně prohlížeče, bez jediného
-volání API.</p>
-
-<h2>Čísla z prvního vydání</h2>
-<table>
-  <tr><th scope="col">Krok</th><th scope="col">Výsledek</th></tr>
-  <tr><td>SPARQL z Wikidat</td><td>8 066 ulic, 3 830 s P138</td></tr>
-  <tr><td>Osoby z Wikidat</td><td>1 155 (zdarma)</td></tr>
-  <tr><td>LLM klasifikace</td><td>6 911 záznamů k zařazení</td></tr>
-  <tr><td>Pohlaví heuristikou</td><td>748 ze 1 055 (zdarma)</td></tr>
-  <tr><td>Gender gap</td><td>1 960 mužů : 160 žen</td></tr>
-</table>
+<h2>Jak si to prohlédnout</h2>
+<p>Vyhledej vlastní ulici nebo zkus <strong>Náhodnou doloženou ceduli</strong>.
+V kvízu bereme skutečné názvy z položek se shodou v RÚIAN. Vymyšlené návrhy
+porovnáváme s názvy v registru i ve Wikidatech. Celý web běží v prohlížeči
+se souborem předem připravených dat. <a href="index.html#sec-kviz">Zkusit kvíz</a></p>
 
 <p class="zpet"><a href="index.html">← zpět na Pražské ulice v číslech</a></p>
 

@@ -1,6 +1,7 @@
 {
  "datum": "2026-11-29",
  "seed": 20261129,
+ "vychozi_commit": "23d6d43",
  "vyber": "100 náhodných záznamů s klasifikací modelu před revizí, výběr z QID seřazených jako text",
  "vysledky": [
   {

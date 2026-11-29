@@ -10,6 +10,7 @@ from collections import Counter
 from unicodedata import normalize
 
 from common import DATA_DIR, read_json, street_value, write_text
+from podklady import key, porovnej_ruian
 
 WEB_FILE = DATA_DIR.parent.parent / "web" / "data.js"
 PREDLOZKY = set(
@@ -49,28 +50,73 @@ def main() -> None:
         pohlavi_dopl = read_json(DATA_DIR / "pohlavi_doplnene.json")
         print(f"Načteno doplněné pohlaví pro {len(pohlavi_dopl)} ulic (skript 04).")
 
+    ruian_file = DATA_DIR / "ruian.json"
+    verification_file = DATA_DIR / "wikidata_overeni.json"
+    sample_file = DATA_DIR / "revize_vzorku.json"
+    ruian = read_json(ruian_file) if ruian_file.exists() else {}
+    verification = read_json(verification_file) if verification_file.exists() else {}
+    sample = read_json(sample_file) if sample_file.exists() else {}
+    codes = verification.get("kody", {})
+    persons = verification.get("osoby", {})
+    registry = ruian.get("ulice", {})
+    has_registry_check = bool(registry and codes)
+
     kategorie = Counter()
     pohlavi = Counter()
+    pohlavi_metodika = Counter()
     profese = Counter()
+    zdroje = Counter()
     zaznamy = []
 
     for u in ulice:
+        qid = u["qid"]
         nazev = normalize("NFC", u["nazev"].strip())
         if not nazev:
-            raise SystemExit(f"Záznam {u['qid']} nemá název. Webová data se nepřepsala.")
-        k = street_value(klasifikace, u, {"kategorie": "nezarazeno", "vysvetleni": ""})
-        kategorie[k["kategorie"]] += 1
-        zaznamy.append(
-            {"n": nazev, "k": k["kategorie"], "v": k.get("vysvetleni", "")}
-        )
-        if k["kategorie"] == "osoba":
-            p = u.get("pohlavi") or street_value(pohlavi_dopl, u)
-            if p in ("muž", "žena"):
-                pohlavi[p] += 1
-            else:
-                pohlavi["neznámé"] += 1
-            if u.get("profese"):
-                profese[profese_skupina(u["profese"])] += 1
+            raise SystemExit(f"Záznam {qid} nemá název. Webová data se nepřepsala.")
+        k = street_value(klasifikace, u, {"kategorie": "nezarazeno"})
+        category = k["kategorie"]
+        kategorie[category] += 1
+        record = {"n": nazev, "k": category, "v": k.get("vysvetleni", "")}
+        if category != "nezarazeno":
+            source = k.get("zdroj")
+            if source:
+                record["z"] = source
+                zdroje[source] += 1
+            if source == "wikidata":
+                record["q"] = qid
+            if k.get("odkaz"):
+                record["o"] = k["odkaz"]
+
+        options = codes.get(qid, [])
+        official_name = registry.get(options[0]) if len(options) == 1 else None
+        if has_registry_check and not official_name:
+            record["m"] = True
+        if official_name and key(official_name) != key(nazev):
+            record["r"] = official_name
+        zaznamy.append(record)
+
+        if category != "osoba":
+            continue
+        person = persons.get(qid, {})
+        wiki_page = k.get("wikipedie") or (person.get("wiki") if k.get("zdroj") != "revize" else None)
+        if wiki_page:
+            record["w"] = wiki_page
+        if u.get("profese"):
+            profese[profese_skupina(u["profese"])] += 1
+        if record.get("m") or record.get("r"):
+            pohlavi_metodika["mimo_vyber"] += 1
+            continue
+
+        audited_gender = k.get("pohlavi") if k.get("zdroj") == "revize" and k.get("odkaz") else None
+        known_gender = audited_gender or person.get("pohlavi")
+        if known_gender in ("muž", "žena"):
+            pohlavi[known_gender] += 1
+            pohlavi_metodika["rucne" if audited_gender else "wikidata"] += 1
+        elif street_value(pohlavi_dopl, u) in ("muž", "žena") or u.get("pohlavi"):
+            pohlavi_metodika["odhady"] += 1
+        else:
+            pohlavi_metodika["bez_udaje"] += 1
+
     # Jazykové statistiky používají stejné názvy jako vyhledávání.
     nazvy = [zaznam["n"] for zaznam in zaznamy]
     delky = sorted(nazvy, key=len)
@@ -97,6 +143,9 @@ def main() -> None:
         "celkem": len(ulice),
         "kategorie": dict(kategorie.most_common()),
         "pohlavi": dict(pohlavi),
+        "pohlavi_metodika": dict(pohlavi_metodika),
+        "zdroje": dict(zdroje),
+        "wikipedie": sum(bool(row.get("w")) for row in zaznamy),
         "profese": dict(profese.most_common()),
         "jazyk": {
             "nejdelsi": delky[-5:][::-1],
@@ -107,6 +156,14 @@ def main() -> None:
         },
         "ulice": zaznamy,
     }
+
+    if has_registry_check:
+        summary, _ = porovnej_ruian(ulice, ruian, codes)
+        data["srovnani_ruian"] = {**summary, "odkaz": ruian["odkaz"]}
+        existing_names = {key(name) for name in nazvy}
+        data["kviz_dalsi_nazvy"] = [name for name in registry.values() if key(name) not in existing_names]
+    if sample:
+        data["revize_vzorku"] = dict(Counter(row["vysledek"] for row in sample["vysledky"]))
 
     # Jeden záznam na řádek usnadňuje kontrolu změn v Gitu.
     radky = ["window.ULICE_DATA = {"]

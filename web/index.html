@@ -33,6 +33,11 @@
 <header>
   <h1 class="sign hero-sign"><small>Hlavní město Praha</small>Pražské ulice<br>v&nbsp;číslech</h1>
   <p class="sub">Co říkají názvy <strong id="celkem"></strong>pražských ulic a náměstí o tom, koho si tohle město chce pamatovat.</p>
+  <nav aria-label="Hlavní odkazy" class="hero-nav">
+    <a href="#sec-hledani">Najít ulici</a>
+    <a href="#sec-kviz">Zkusit kvíz</a>
+    <a href="jak-vznikl.html">Jak to vzniklo</a>
+  </nav>
 </header>
 
 <noscript>Statistiky, vyhledávání a kvíz potřebují JavaScript.</noscript>
@@ -45,12 +50,16 @@
 </section>
 
 <section id="sec-gender" hidden>
-  <div class="sec-head"><h2 class="sign">Gender gap</h2><span class="note">ulice pojmenované po lidech</span></div>
+  <div class="sec-head"><h2 class="sign">Gender gap</h2><span class="note">doložené názvy po jedné konkrétní osobě</span></div>
   <div class="gender">
     <div class="sign"><small>pojmenováno po mužích</small><div class="num" id="g-muzi">—</div><div class="pct" id="g-muzi-pct"></div></div>
     <div class="sign blue"><small>pojmenováno po ženách</small><div class="num" id="g-zeny">—</div><div class="pct" id="g-zeny-pct"></div></div>
   </div>
   <p class="gender-note" id="g-note"></p>
+  <details class="gender-method">
+    <summary>Co jsme započítali</summary>
+    <ul id="g-method"></ul>
+  </details>
 </section>
 
 <section id="sec-profese" hidden>
@@ -66,14 +75,23 @@
 <section id="sec-hledani" hidden>
   <div class="sec-head"><h2 class="sign">Najdi svou ulici</h2></div>
   <p class="lede">Zadej název a zjisti, do jaké kategorie patří a po kom nebo po čem se jmenuje.</p>
-  <div class="search-box"><input id="q" type="search" placeholder="Např. Pařížská, Na Bojišti, Šeříková…" aria-label="Hledat ulici"></div>
+  <div class="search-box">
+    <input id="q" type="search" placeholder="Např. Pavla Beneše, Čirůvková…" aria-label="Hledat ulici">
+    <button id="nahodna-cedule" class="action-button" type="button" hidden>Náhodná doložená cedule</button>
+  </div>
   <p id="search-status" class="search-hint" role="status"></p>
   <div id="vysledky"></div>
 </section>
 
+<section id="sec-zdroje" hidden>
+  <div class="sec-head"><h2 class="sign">Odkud to víme</h2></div>
+  <div id="data-sources" class="data-sources"></div>
+  <p class="source-method">Celý postup a příběh projektu jsou <a href="jak-vznikl.html">v zákulisí webu</a>.</p>
+</section>
+
 <section id="sec-kviz" hidden>
   <div class="sec-head"><h2 class="sign">Kvíz</h2><span class="note">skutečná, nebo vymyšlená?</span></div>
-  <p class="lede">Praha má ulice Poštolčí, Na Bambouzku i Ke Štvanici. Poznáš, které cedule jsme si vymysleli?</p>
+  <p class="lede" id="kviz-uvod">Praha má ulice Poštolčí, Na Bambouzku i Ke Štvanici. Poznáš, které cedule jsme si vymysleli?</p>
   <div class="kviz-box">
     <div class="sign kviz-sign" id="kviz-nazev" aria-live="polite">—</div>
     <div class="kviz-btns">
@@ -95,8 +113,7 @@
 </div>
 
 <footer>
-  Zdrojem jsou Wikidata. Původ názvů doplnil jazykový model a u části ulic jsme ho ověřili ručně.
-  Čísla vycházejí z tohoto souboru dat. Jednotlivé názvy a jejich historii uvádí <a href="https://prazskyulicnik.cz/">Pražský uličník</a>.
+  Názvy a vazby pocházejí z Wikidat. Úřední stav porovnáváme s RÚIAN. Původ části názvů ověřujeme v <a href="https://prazskyulicnik.cz/">Pražském uličníku</a>.
   <br>Tento web vznikl s pomocí Claude Code. <a href="jak-vznikl.html">Zajímá vás jak?</a>
 </footer>
 </main>
