@@ -3,12 +3,12 @@
 04 – Doplní pohlaví eponyma u ulic kategorie "osoba", kde ho Wikidata nezná.
 
 Dvě fáze:
-1. Heuristika na tvaru názvu (česká gramatika je tu spolehlivý svědek):
+1. Heuristika na tvaru názvu (odhad podle české gramatiky):
    - genitiv ženských jmen a příjmení (Milady Horákové, Němcové, Krásnohorské)
    - přivlastňovací a genitivní tvary mužských jmen (-ova, -ého, Jana Masaryka…)
 2. Zbytek po dávkách přes LLM (OpenRouter), s využitím vysvětlení z klasifikace.
 
-Výstup: data/pohlavi_doplnene.json  {nazev_ulice: "muž" | "žena"}
+Výstup: data/pohlavi_doplnene.json  {nazev_ulice: "muž" | "žena" | "nejasné"}
 Poté znovu spusť 03_sestav_data.py.
 """
 
@@ -17,15 +17,11 @@ import os
 import re
 import sys
 import time
-from pathlib import Path
-
 import requests
 
-MODEL = "anthropic/claude-haiku-4.5"
-BATCH = 40
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
+from common import DATA_DIR, llm_answers, read_json, write_json
 
-DATA_DIR = Path(__file__).parent / "data"
+BATCH = 40
 OUT_FILE = DATA_DIR / "pohlavi_doplnene.json"
 
 # genitivy častých ženských křestních jmen (první slovo dvouslovného názvu)
@@ -50,8 +46,10 @@ MUZSKA_JMENA = re.compile(
 )
 
 PROMPT = """U každé pražské ulice pojmenované po člověku urči pohlaví této osoby.
-Dostaneš název ulice a případně jméno osoby. Odpověz POUZE validním JSON polem,
-bez markdownu: [{{"nazev": "...", "pohlavi": "muž" | "žena" | "nejasné"}}]
+Dostaneš id, název ulice a odhad původu jejího názvu.
+Pokud jde o skupinu lidí nebo původ nelze spolehlivě určit, použij "nejasné".
+Vrať právě jednu odpověď pro každé id, hodnotu id zachovej.
+Odpověz pouze JSON polem: [{{"id": 1, "pohlavi": "muž" | "žena" | "nejasné"}}]
 
 Ulice:
 {ulice}"""
@@ -60,6 +58,12 @@ Ulice:
 def heuristika(nazev: str) -> str | None:
     n = nazev.strip()
     slova = n.split()
+    if not slova:
+        return None
+    if any(slovo.lower() in ("bratří", "sester", "manželů", "rodiny", "rodu") for slovo in slova):
+        return None
+    if slova[0].lower() in ("jana", "petra", "pavla", "martina", "kamila", "romana"):
+        return None
     posledni = slova[-1].lower()
     # ženské tvary: Horákové, Němcové; Krásnohorské (adjektivní příjmení)
     if posledni.endswith("ové"):
@@ -76,85 +80,60 @@ def heuristika(nazev: str) -> str | None:
     return None
 
 
-def call_llm(polozky: list[str], api_key: str) -> list[dict]:
-    prompt = PROMPT.format(ulice="\n".join(polozky))
-    r = requests.post(
-        API_URL,
-        headers={"Authorization": f"Bearer {api_key}"},
-        json={
-            "model": MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0,
-        },
-        timeout=180,
-    )
-    r.raise_for_status()
-    text = r.json()["choices"][0]["message"]["content"]
-    text = text.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
-    return json.loads(text)
-
-
 def main() -> None:
-    ulice = json.loads((DATA_DIR / "ulice_wikidata.json").read_text(encoding="utf-8"))
-    klasifikace = json.loads((DATA_DIR / "klasifikace.json").read_text(encoding="utf-8"))
-
-    hotovo: dict[str, str] = {}
-    if OUT_FILE.exists():
-        hotovo = json.loads(OUT_FILE.read_text(encoding="utf-8"))
-        print(f"Navazuji: {len(hotovo)} už doplněno.")
-
-    cile = [
-        u for u in ulice
+    ulice = read_json(DATA_DIR / "ulice_wikidata.json")
+    klasifikace = read_json(DATA_DIR / "klasifikace.json")
+    hotovo = read_json(OUT_FILE) if OUT_FILE.exists() else {}
+    jmena = dict.fromkeys(
+        u["nazev"]
+        for u in ulice
         if klasifikace.get(u["nazev"], {}).get("kategorie") == "osoba"
         and not u.get("pohlavi")
         and u["nazev"] not in hotovo
-    ]
-    print(f"Osob s neznámým pohlavím: {len(cile)}")
+    )
 
-    # fáze 1: heuristika
     zbyva = []
-    for u in cile:
-        p = heuristika(u["nazev"])
-        if p:
-            hotovo[u["nazev"]] = p
+    for nazev in jmena:
+        pohlavi = heuristika(nazev)
+        if pohlavi:
+            hotovo[nazev] = pohlavi
         else:
-            zbyva.append(u)
-    OUT_FILE.write_text(json.dumps(hotovo, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Heuristika vyřešila {len(cile) - len(zbyva)}, k LLM jde {len(zbyva)}.")
+            zbyva.append(nazev)
+    if len(jmena) > len(zbyva) or not OUT_FILE.exists():
+        write_json(OUT_FILE, hotovo)
+    print(f"Heuristika vyřešila {len(jmena) - len(zbyva)} názvů. K LLM zbývá {len(zbyva)}.")
 
-    # fáze 2: LLM
-    if zbyva:
-        api_key = os.environ.get("OPENROUTER_API_KEY")
-        if not api_key:
-            sys.exit("Chybí OPENROUTER_API_KEY (heuristická část je uložena).")
-        for i in range(0, len(zbyva), BATCH):
-            davka = zbyva[i : i + BATCH]
-            polozky = [
-                f"{u['nazev']}"
-                + (f" (osoba: {klasifikace[u['nazev']].get('vysvetleni')})"
-                   if klasifikace[u["nazev"]].get("vysvetleni") else "")
-                for u in davka
-            ]
-            try:
-                vysledky = call_llm(polozky, api_key)
-            except Exception as e:
-                print(f"  dávka {i // BATCH + 1}: chyba ({e}), čekám 20 s…")
-                time.sleep(20)
-                continue
-            for v in vysledky:
-                nazev = v.get("nazev", "").split(" (osoba:")[0].strip()
-                if v.get("pohlavi") in ("muž", "žena"):
-                    hotovo[nazev] = v["pohlavi"]
-            OUT_FILE.write_text(
-                json.dumps(hotovo, ensure_ascii=False, indent=1), encoding="utf-8"
-            )
-            print(f"  {min(i + BATCH, len(zbyva))}/{len(zbyva)} hotovo")
+    api_key = os.environ.get("OPENROUTER_API_KEY")
+    if zbyva and not api_key:
+        sys.exit("Chybí OPENROUTER_API_KEY. Heuristická část je uložená.")
+
+    for i in range(0, len(zbyva), BATCH):
+        davka = zbyva[i : i + BATCH]
+        polozky = [
+            {"id": item_id, "nazev": nazev, "puvod": klasifikace[nazev].get("vysvetleni", "")}
+            for item_id, nazev in enumerate(davka, 1)
+        ]
+        prompt = PROMPT.format(ulice=json.dumps(polozky, ensure_ascii=False))
+        try:
+            odpovedi = llm_answers(prompt, api_key, len(davka))
+        except (requests.RequestException, ValueError) as error:
+            sys.exit(f"Dávka {i // BATCH + 1} selhala: {error}. Skript lze spustit znovu.")
+
+        for item_id, odpoved in odpovedi.items():
+            pohlavi = odpoved.get("pohlavi")
+            if pohlavi in ("muž", "žena", "nejasné"):
+                hotovo[davka[item_id - 1]] = pohlavi
+
+        write_json(OUT_FILE, hotovo)
+        zpracovano = sum(nazev in hotovo for nazev in davka)
+        print(f"  dávka {i // BATCH + 1}: uloženo {zpracovano}/{len(davka)}")
+        if i + BATCH < len(zbyva):
             time.sleep(1)
 
-    m = sum(1 for p in hotovo.values() if p == "muž")
-    z = sum(1 for p in hotovo.values() if p == "žena")
-    print(f"\nDoplněno celkem: {m} mužů, {z} žen → {OUT_FILE}")
-    print("Teď znovu spusť: python 03_sestav_data.py")
+    chybi = sum(nazev not in hotovo for nazev in zbyva)
+    if chybi:
+        sys.exit(f"Chybí odpověď pro {chybi} názvů. Skript lze spustit znovu.")
+    print(f"Hotovo → {OUT_FILE}. Spusť 03_sestav_data.py.")
 
 
 if __name__ == "__main__":

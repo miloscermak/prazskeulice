@@ -17,15 +17,11 @@ import json
 import os
 import sys
 import time
-from pathlib import Path
-
 import requests
 
-MODEL = "anthropic/claude-haiku-4.5"  # levný a na tohle bohatě stačí
-BATCH = 25
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
+from common import DATA_DIR, llm_answers, read_json, write_json
 
-DATA_DIR = Path(__file__).parent / "data"
+BATCH = 25
 IN_FILE = DATA_DIR / "ulice_wikidata.json"
 OUT_FILE = DATA_DIR / "klasifikace.json"
 
@@ -50,7 +46,8 @@ Ke každé urči kategorii původu názvu. Povolené kategorie (použij přesně
 {kategorie}
 
 Odpověz POUZE validním JSON polem objektů, bez markdownu a bez komentáře:
-[{{"nazev": "...", "kategorie": "...", "vysvetleni": "max 8 slov, po kom/čem"}}]
+[{{"id": 1, "kategorie": "...", "vysvetleni": "max 8 slov, po kom/čem"}}]
+Vrať právě jednu odpověď pro každé id, hodnotu id zachovej.
 
 Pokud si nejsi jistý, zvol nejpravděpodobnější kategorii. U kategorie "osoba"
 uveď do vysvětlení celé jméno osoby, pokud ho znáš.
@@ -59,80 +56,62 @@ Ulice:
 {ulice}"""
 
 
-def call_llm(nazvy: list[str], api_key: str) -> list[dict]:
-    prompt = PROMPT.format(
-        kategorie="\n".join(f"- {k}" for k in KATEGORIE),
-        ulice="\n".join(nazvy),
-    )
-    r = requests.post(
-        API_URL,
-        headers={"Authorization": f"Bearer {api_key}"},
-        json={
-            "model": MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0,
-        },
-        timeout=180,
-    )
-    r.raise_for_status()
-    text = r.json()["choices"][0]["message"]["content"]
-    text = text.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
-    return json.loads(text)
-
-
 def main() -> None:
-    api_key = os.environ.get("OPENROUTER_API_KEY")
-    if not api_key:
-        sys.exit("Chybí OPENROUTER_API_KEY v prostředí.")
     if not IN_FILE.exists():
-        sys.exit("Chybí data/ulice_wikidata.json – spusť nejdřív 01_stahni_wikidata.py")
+        sys.exit("Chybí data/ulice_wikidata.json. Spusť 01_stahni_wikidata.py.")
 
-    ulice = json.loads(IN_FILE.read_text(encoding="utf-8"))
-    hotovo: dict[str, dict] = {}
-    if OUT_FILE.exists():
-        hotovo = json.loads(OUT_FILE.read_text(encoding="utf-8"))
-        print(f"Navazuji: {len(hotovo)} ulic už je klasifikováno.")
+    ulice = read_json(IN_FILE)
+    hotovo = read_json(OUT_FILE) if OUT_FILE.exists() else {}
+    puvodni_pocet = len(hotovo)
 
-    # 1) Wikidata řekla, že jde o člověka → kategorie zdarma
     for u in ulice:
-        if u["nazev"] in hotovo:
-            continue
-        if u["po_je_clovek"]:
+        if u["po_je_clovek"] and u["nazev"] not in hotovo:
             hotovo[u["nazev"]] = {
                 "kategorie": "osoba",
                 "vysvetleni": u["po_nazev"] or "",
                 "zdroj": "wikidata",
             }
 
-    # 2) zbytek přes LLM
-    zbyva = [u["nazev"] for u in ulice if u["nazev"] not in hotovo]
-    print(f"K LLM klasifikaci zbývá {len(zbyva)} ulic (dávky po {BATCH}).")
+    if len(hotovo) != puvodni_pocet or not OUT_FILE.exists():
+        write_json(OUT_FILE, hotovo)
+
+    zbyva = list(dict.fromkeys(u["nazev"] for u in ulice if u["nazev"] not in hotovo))
+    print(f"K LLM klasifikaci zbývá {len(zbyva)} názvů (dávky po {BATCH}).")
+    api_key = os.environ.get("OPENROUTER_API_KEY")
+    if zbyva and not api_key:
+        sys.exit("Chybí OPENROUTER_API_KEY. Klasifikace z Wikidat je uložená.")
 
     for i in range(0, len(zbyva), BATCH):
         davka = zbyva[i : i + BATCH]
-        try:
-            vysledky = call_llm(davka, api_key)
-        except Exception as e:
-            print(f"  dávka {i // BATCH + 1}: chyba ({e}), čekám 20 s a pokračuji…")
-            time.sleep(20)
-            continue
-        for v in vysledky:
-            kat = v.get("kategorie")
-            if kat not in KATEGORIE:
-                kat = "ostatni"
-            hotovo[v.get("nazev", "")] = {
-                "kategorie": kat,
-                "vysvetleni": v.get("vysvetleni", ""),
-                "zdroj": "llm",
-            }
-        OUT_FILE.write_text(
-            json.dumps(hotovo, ensure_ascii=False, indent=1), encoding="utf-8"
+        prompt = PROMPT.format(
+            kategorie="\n".join(f"- {k}" for k in KATEGORIE),
+            ulice=json.dumps(dict(enumerate(davka, 1)), ensure_ascii=False),
         )
-        print(f"  {min(i + BATCH, len(zbyva))}/{len(zbyva)} hotovo")
-        time.sleep(1)
+        try:
+            odpovedi = llm_answers(prompt, api_key, len(davka))
+        except (requests.RequestException, ValueError) as error:
+            sys.exit(f"Dávka {i // BATCH + 1} selhala: {error}. Skript lze spustit znovu.")
 
-    print(f"\nHotovo → {OUT_FILE}")
-    print("Další krok: python 03_sestav_data.py")
+        for item_id, odpoved in odpovedi.items():
+            kat = odpoved.get("kategorie")
+            vysvetleni = odpoved.get("vysvetleni")
+            if kat in KATEGORIE and isinstance(vysvetleni, str):
+                hotovo[davka[item_id - 1]] = {
+                    "kategorie": kat,
+                    "vysvetleni": vysvetleni.strip(),
+                    "zdroj": "llm",
+                }
+
+        write_json(OUT_FILE, hotovo)
+        zpracovano = sum(nazev in hotovo for nazev in davka)
+        print(f"  dávka {i // BATCH + 1}: uloženo {zpracovano}/{len(davka)}")
+        if i + BATCH < len(zbyva):
+            time.sleep(1)
+
+    chybi = sum(nazev not in hotovo for nazev in zbyva)
+    if chybi:
+        sys.exit(f"Chybí klasifikace pro {chybi} názvů. Skript lze spustit znovu.")
+    print(f"Hotovo → {OUT_FILE}")
 
 
 if __name__ == "__main__":
