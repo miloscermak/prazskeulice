@@ -5,6 +5,8 @@ __pycache__/
 
 # API klíče a lokální nastavení
 .env
+.env.*
+!.env.example
 *.env
 
 # macOS

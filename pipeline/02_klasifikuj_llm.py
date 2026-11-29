@@ -41,7 +41,7 @@ KATEGORIE = [
     "ostatni",
 ]
 
-PROMPT = """Jsi expert na pražskou toponymii. Dostaneš seznam názvů pražských ulic.
+PROMPT = """Jsi expert na pražskou toponymii. Dostaneš seznam názvů pražských ulic s číselnými id.
 Ke každé urči kategorii původu názvu. Povolené kategorie (použij přesně tyto kódy):
 
 {kategorie}
@@ -84,9 +84,10 @@ def main() -> None:
 
     for i in range(0, len(zbyva), BATCH):
         davka = zbyva[i : i + BATCH]
+        polozky = [{"id": item_id, "nazev": nazev} for item_id, nazev in enumerate(davka, 1)]
         prompt = PROMPT.format(
             kategorie="\n".join(f"- {k}" for k in KATEGORIE),
-            ulice=json.dumps(dict(enumerate(davka, 1)), ensure_ascii=False),
+            ulice=json.dumps(polozky, ensure_ascii=False),
         )
         try:
             odpovedi = llm_answers(prompt, api_key, len(davka))
