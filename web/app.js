@@ -155,6 +155,8 @@ function streetCard(street) {
   if (source) info.append(source);
   if (wiki) info.append(wiki);
   if (info.childElementCount) card.append(info);
+  // Sdílecí kartička (card.js). Bez ní výsledek funguje dál.
+  if (typeof shareControls === "function") card.append(shareControls(street, window.ULICE_DATA));
   return card;
 }
 
