@@ -43,6 +43,17 @@
 <noscript>Statistiky, vyhledávání a kvíz potřebují JavaScript.</noscript>
 <p id="data-status" role="status" hidden></p>
 
+<section id="sec-hledani" hidden>
+  <div class="sec-head"><h2 class="sign">Najdi svou ulici</h2></div>
+  <p class="lede">Zadej název a zjisti, do jaké kategorie patří a po kom nebo po čem se jmenuje.</p>
+  <div class="search-box">
+    <input id="q" type="search" placeholder="Např. Pavla Beneše, Čirůvková…" aria-label="Hledat ulici">
+    <button id="nahodna-cedule" class="action-button" type="button" hidden>Náhodná doložená cedule</button>
+  </div>
+  <p id="search-status" class="search-hint" role="status"></p>
+  <div id="vysledky"></div>
+</section>
+
 <section id="sec-kategorie" hidden>
   <div class="sec-head"><h2 class="sign">Po kom a po čem</h2><span class="note">kategorie původu názvu</span></div>
   <p class="lede">Každá ulice je malý pomník. Tady je celý panteon pohromadě: lidé, města, řemesla, zvířata i data, na která se nesmí zapomenout.</p>
@@ -70,17 +81,6 @@
 <section id="sec-jazyk" hidden>
   <div class="sec-head"><h2 class="sign">Jazykový koutek</h2><span class="note">co prozradí samotná slova</span></div>
   <div class="facts" id="facts"></div>
-</section>
-
-<section id="sec-hledani" hidden>
-  <div class="sec-head"><h2 class="sign">Najdi svou ulici</h2></div>
-  <p class="lede">Zadej název a zjisti, do jaké kategorie patří a po kom nebo po čem se jmenuje.</p>
-  <div class="search-box">
-    <input id="q" type="search" placeholder="Např. Pavla Beneše, Čirůvková…" aria-label="Hledat ulici">
-    <button id="nahodna-cedule" class="action-button" type="button" hidden>Náhodná doložená cedule</button>
-  </div>
-  <p id="search-status" class="search-hint" role="status"></p>
-  <div id="vysledky"></div>
 </section>
 
 <section id="sec-zdroje" hidden>
